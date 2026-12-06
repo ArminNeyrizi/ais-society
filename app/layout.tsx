@@ -3,6 +3,9 @@ import { RootProvider } from 'fumadocs-ui/provider/next';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 export const metadata: Metadata = {
+  authors: [{ name: 'Armin' }],
+  creator: 'Armin',
+  publisher: 'AIS',
   title: { default: 'AIS Documentation', template: '%s | AIS' },
   description: 'مستندات مأموریت، استراتژی و معماری فنی AIS',
   icons: { icon: '/logo.svg' },
