@@ -17,3 +17,6 @@ with sync_playwright() as p:
         assert not errors, errors
         page.close()
     browser.close()
+
+import subprocess
+subprocess.run(['python3','tests/export_docs.py'],check=True)
