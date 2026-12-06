@@ -17,7 +17,7 @@ const equivalents={
 };
 await mkdir('public/docs',{recursive:true});
 for(const f of await readdir('public/docs'))if(/^[a-z0-9-]+\.md$/.test(f))await rm('public/docs/'+f);
-const index=['# AIS Documentation','','> Published AIS documentation in Markdown.','','## Documentation'];
+const index=['# AIS Documentation','','> Published AIS documentation in Markdown.','','Author: Armin','','## Documentation'];
 const all=[];
 for(const slug of slugs){
   const raw=await readFile(dir+'/'+slug+'.mdx','utf8');
@@ -32,7 +32,7 @@ for(const slug of slugs){
     return equivalents[name];
   });
   const url=slug==='index'?'/docs':'/docs/'+slug;
-  const md='# '+title+'\n\n'+body+'\n';
+  const md='# '+title+'\n\n**Author: Armin**\n\n'+body+'\n';
   await writeFile('public'+url+'.md',md,'utf8');
   index.push('- ['+title+']('+url+'.md): '+summary);
   all.push(md);
