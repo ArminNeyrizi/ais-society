@@ -13,3 +13,8 @@ next-env.d.ts
 *.tsbuildinfo
 public/landing.html
 public/logo.svg
+
+/public/docs.md
+/public/docs/*.md
+/public/llms.txt
+/public/llms-full.txt

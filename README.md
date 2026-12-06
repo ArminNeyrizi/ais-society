@@ -15,3 +15,7 @@ Documentation content lives in content/docs/*.mdx, with sidebar order in meta.js
 ## Verification
 
 Run `npm run build` then `npm start`; CI also exercises the original homepage and the built docs. The production site is linked to the existing Vercel project: https://ais-society.vercel.app. Deployment settings are declared in vercel.json.
+
+## Documentation integration
+
+The Fumadocs source is exported automatically during each build to /llms.txt, /llms-full.txt and /docs/*.md (root: /docs.md). The publisher proof at /.well-known/unipedia-docs.txt authorizes the scoped Unipedia pilot; it is a public ownership challenge, not a credential. Custom AIS MDX diagrams are represented as equivalent text in the Markdown export. Do not edit generated files; edit content/docs instead.
