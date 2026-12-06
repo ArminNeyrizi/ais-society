@@ -8,11 +8,11 @@ export default async function Page({ params }: Props) {
   const page = source.getPage((await params).slug);
   if (!page) notFound();
   const MDX = page.data.body;
-  return <DocsPage toc={page.data.toc}><DocsTitle>{page.data.title}</DocsTitle><DocsDescription>{page.data.description}</DocsDescription><DocsBody><MDX components={{...defaultMdxComponents,EcosystemDiagram,CoreDiagram,AgentDiagram,RoadmapDiagram,GrowthDiagram}}/></DocsBody></DocsPage>;
+  return <DocsPage toc={page.data.toc}><DocsTitle>{page.data.title}</DocsTitle><DocsDescription>{page.data.description}</DocsDescription><p className="text-sm text-fd-muted-foreground" lang="en" dir="ltr">Author: Armin</p><DocsBody><script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({'@context':'https://schema.org','@type':'TechArticle',headline:page.data.title,description:page.data.description,author:{'@type':'Person',name:'Armin'},publisher:{'@type':'Organization',name:'AIS'}}).replace(/</g,'\\u003c')}}/><MDX components={{...defaultMdxComponents,EcosystemDiagram,CoreDiagram,AgentDiagram,RoadmapDiagram,GrowthDiagram}}/></DocsBody></DocsPage>;
 }
 export function generateStaticParams() { return source.generateParams(); }
 export async function generateMetadata({params}: Props) {
   const page = source.getPage((await params).slug);
   if (!page) notFound();
-  return { title: page.data.title, description: page.data.description };
+  return { title: page.data.title, description: page.data.description, authors: [{name:'Armin'}], creator:'Armin', publisher:'AIS' };
 }
