@@ -6,7 +6,7 @@ import json
 import sqlite3
 import time
 from contextlib import contextmanager
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Protocol
 
@@ -55,6 +55,7 @@ class ModelResult:
     model: str
     cost_micros: int
     candidates: list[Candidate]
+    usage: dict = field(default_factory=dict)
 
 
 class ModelGateway(Protocol):
@@ -184,6 +185,7 @@ class Runtime:
             "source_ref": source.ref, "source_sha256": source.sha256,
             "rights": source.rights, "model": result.model,
             "cost_micros": result.cost_micros,
+            "usage": result.usage,
             "candidates": [asdict(candidate) for candidate in result.candidates],
             "review_required": True,
         }

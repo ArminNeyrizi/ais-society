@@ -1,0 +1,4 @@
+# CPU Torch is installed separately using the official CPU wheel index.
+transformers==4.57.1
+huggingface-hub==0.35.3
+safetensors==0.6.2

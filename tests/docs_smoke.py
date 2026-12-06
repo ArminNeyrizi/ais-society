@@ -8,7 +8,7 @@ with sync_playwright() as p:
         page.on('pageerror', lambda e: errors.append(str(e)))
         assert page.goto(BASE + '/').status == 200
         expect(page.locator('h1')).to_have_text('To ensure that artificial general intelligence benefits all people of Iran.')
-        for slug in ('','/mission','/strategy','/ecosystem','/core','/agents','/roadmap','/growth','/safety'):
+        for slug in ('','/mission','/strategy','/ecosystem','/core','/model-gateway','/agents','/roadmap','/growth','/safety'):
             response = page.goto(BASE + '/docs' + slug)
             assert response.status == 200, slug
             expect(page.locator('html')).to_have_attribute('dir','rtl')
