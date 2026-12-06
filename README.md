@@ -2,15 +2,16 @@
 
 > To ensure that artificial general intelligence benefits all people of Iran.
 
-Bilingual, responsive, mission-first founding-stage website. No backend or dependencies. The site describes intended directions, not an already registered or operational institution.
+Mission-first bilingual homepage and Persian RTL documentation portal using Next.js and Fumadocs. The proposed strategy is not a claim of legal registration or operational capabilities.
 
 ## Development
-Run `python3 -m http.server 8000` and open http://localhost:8000.
 
-## Deployment
-Production: https://ais-society.vercel.app
+Requires Node.js 22+. Run `npm install` and `npm run dev`. Homepage: /; documentation: /docs.
 
-This repository is linked to the existing Vercel project `ais-society` (GitHub integration). The intended production branch is `main`, with the Other framework preset and root directory `./`. Maintain the existing project and production domain; use preview deployments for feature branches.
+The original homepage and brand mark remain in index.html and logo.svg; the preparation script copies them into public/ for Next.js. The homepage retains its language/theme behavior.
+
+Documentation content lives in content/docs/*.mdx, with sidebar order in meta.json. Architecture diagrams are in components/diagrams.tsx. Do not copy confidential product information into this public repository.
 
 ## Verification
-Offline Chromium checks previously passed at 320, 390, 768 and 1440 px for English/Persian, RTL, light/dark, navigation and overflow. Live browser verification remains outstanding. The GitHub Actions browser-check workflow passed after pinning its runner to Ubuntu 24.04. It checks the local site and the daily production mission check is configured separately. No credentials are required.
+
+Run `npm run build` then `npm start`; CI also exercises the original homepage and the built docs. The production site is linked to the existing Vercel project: https://ais-society.vercel.app. Deployment settings are declared in vercel.json.

@@ -1,0 +1,14 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+:root { --fd-layout-width: 1440px; }
+body { font-family: Vazirmatn, Tahoma, Arial, sans-serif; }
+article { line-height: 1.95; }
+pre, code { direction: ltr; unicode-bidi: isolate; }
+pre { text-align: left; }
+.ais-diagram { display: grid; gap: .6rem; padding: 1rem; border: 1px solid var(--color-fd-border); border-radius: 12px; margin: 1.5rem 0; }
+.ais-diagram-node { border: 1px solid var(--color-fd-border); border-radius: 8px; padding: .8rem; text-align: center; background: var(--color-fd-card); }
+.ais-diagram-node strong { display: block; font-size: .96rem; }
+.ais-diagram-node small { display: block; font-size: .8rem; color: var(--color-fd-muted-foreground); margin-top: .2rem; }
+.ais-diagram-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: .6rem; }
+.ais-diagram-arrow { text-align: center; line-height: 1; color: var(--color-fd-muted-foreground); }
