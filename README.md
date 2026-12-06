@@ -10,7 +10,7 @@ Run `python3 -m http.server 8000` and open http://localhost:8000.
 ## Deployment
 Production: https://ais-society.vercel.app
 
-Use the existing Vercel project `ais-society`, Settings → Git, and connect this repository (main branch, Other framework, root directory ./). Do not create a duplicate project.
+This repository is linked to the existing Vercel project `ais-society` (GitHub integration). The intended production branch is `main`, with the Other framework preset and root directory `./`. Maintain the existing project and production domain; use preview deployments for feature branches.
 
 ## Verification
-Offline Chromium checks previously passed at 320, 390, 768 and 1440 px for English/Persian, RTL, light/dark, navigation and overflow. Live browser verification remains outstanding. The included GitHub Actions workflow checks the local site and the daily production mission check is configured separately. No credentials are required.
+Offline Chromium checks previously passed at 320, 390, 768 and 1440 px for English/Persian, RTL, light/dark, navigation and overflow. Live browser verification remains outstanding. The GitHub Actions browser-check workflow passed after pinning its runner to Ubuntu 24.04. It checks the local site and the daily production mission check is configured separately. No credentials are required.
