@@ -4,3 +4,12 @@
 __pycache__/
 .venv/
 .DS_Store
+
+node_modules/
+.next/
+.source/
+out/
+next-env.d.ts
+*.tsbuildinfo
+public/landing.html
+public/logo.svg
