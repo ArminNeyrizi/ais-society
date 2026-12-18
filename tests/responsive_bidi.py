@@ -12,11 +12,11 @@ from playwright.async_api import async_playwright
 BASE = os.environ.get('BASE_URL', 'http://127.0.0.1:3000')
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = json.loads((ROOT / 'content/docs/meta.json').read_text())['pages']
-ROUTES = ['/', '/research', '/agi', '/physical-ai', '/agentic-ai', '/ai-for-science', '/infrastructure']
+ROUTES = ['/', '/research', '/agi', '/physical-ai', '/agentic-ai', '/ai-for-science', '/infrastructure', '/blog', '/blog/markov-chains']
 ROUTES += ['/docs' + ('' if slug == 'index' else '/' + slug) for slug in DOCS]
 WIDTHS = (320, 390, 768, 1440)
 CASES = [(route, language, width) for route in ROUTES
-         for language in (('fa', 'en') if route in ('/', '/research') else ('fa',))
+         for language in (('fa', 'en') if route in ('/', '/research', '/blog', '/blog/markov-chains') else ('fa',))
          for width in WIDTHS]
 
 CHECK = """() => {
@@ -56,7 +56,7 @@ async def main():
                     await page.add_init_script(f"localStorage.setItem('ais-lang','{language}');localStorage.setItem('ais-theme','light');localStorage.setItem('theme','light');")
                     response = await page.goto(BASE + route, wait_until='networkidle')
                     assert response and response.status == 200
-                    if route == '/research':
+                    if route in ('/research', '/blog', '/blog/markov-chains'):
                         await page.wait_for_function(f"document.querySelector('main').lang === '{language}'")
                     await page.evaluate('document.fonts.ready')
                     assert await page.locator('h1').first.is_visible()
@@ -71,6 +71,18 @@ async def main():
                         assert await page.locator('[data-search-full] > div').evaluate("(el) => getComputedStyle(el).direction === 'ltr'")
                     if route == '/agi':
                         assert await page.locator('bdi[dir=ltr]').filter(has_text='۲–۴').first.count() > 0
+                    if route == '/blog/markov-chains':
+                        await page.locator('#lab button').nth(1).click()
+                        expected = '۱۰۰' if language == 'fa' else '100'
+                        assert (await page.get_by_test_id('steps').inner_text()) == expected
+                        assert await page.get_by_test_id('observed').inner_text() != '—'
+                        await page.locator('#sunny-prob').fill('50')
+                        assert (await page.get_by_test_id('steps').inner_text()) == ('۰' if language == 'fa' else '0')
+                        await page.locator('#lab button').first.click()
+                        assert (await page.get_by_test_id('steps').inner_text()) == ('۱' if language == 'fa' else '1')
+                        await page.locator('#lab button').last.click()
+                        assert (await page.get_by_test_id('steps').inner_text()) == ('۰' if language == 'fa' else '0')
+                        assert not (issues := await page.evaluate(CHECK)), issues
                     assert not page_errors, page_errors
                     print(f'PASS {route} {language} {width}', flush=True)
                 finally:

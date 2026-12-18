@@ -12,6 +12,10 @@ The original homepage and brand mark remain in index.html and logo.svg; the prep
 
 Documentation content lives in content/docs/*.mdx, with sidebar order in meta.json. Architecture diagrams are in components/diagrams.tsx. Do not copy confidential product information into this public repository.
 
+## Blog
+
+The bilingual blog lives at /blog; the first article is /blog/markov-chains. Its article copy and references live in app/blog/posts.ts and the interactive experiment in app/blog/markov-lab.tsx. Add future articles with distinct routes, metadata, source links, and a listing entry. Extend the responsive browser checks for each published route. YouTube videos load only when the reader presses play, with a direct source link as fallback.
+
 ## Bidirectional text
 
 Use the shared BidiText component for independently aligned text blocks and BidiRuns for isolated Latin terms inside Persian prose. MDX uses the same content-aware direction rules. Use logical CSS properties; do not force text-align:right on language-neutral components. See /docs/visual-identity for the visual standard. Run npm run test:bidi to check direction regressions; with the built site running, run python3 tests/responsive_bidi.py to verify all routes at 320, 390, 768, and 1440 pixels. Browser QA runs in CI.
