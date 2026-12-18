@@ -45,7 +45,7 @@ export default function AGIPage(){
       <div className={s.headerInner}>
         <Link className={s.brand} href="/" aria-label="صفحه اصلی AIS"><img src="/logo.svg" width={32} height={32} alt=""/><span>AIS</span></Link>
         <nav className={s.nav} aria-label="ناوبری نقشه راه">
-          <a href="#mission">مأموریت</a><a href="#roadmap">نقشه راه</a><a href="#budget">بودجه</a><a href="#transparency">شفافیت</a><Link href="/docs">مستندات</Link>
+          <Link href="/research">برنامه‌های پژوهشی</Link><a href="#mission">مأموریت</a><a href="#roadmap">نقشه راه</a><a href="#budget">بودجه</a><a href="#transparency">شفافیت</a><Link href="/docs">مستندات</Link>
         </nav>
         <a className={s.navCTA} href="#support">مشارکت</a>
       </div>
@@ -140,6 +140,6 @@ export default function AGIPage(){
       </div>
     </section>
     <section className={s.section} id="sources"><div className={s.wrap}><div className={s.sectionHead}><h2>مبنای برآورد و منابع</h2><p>منابع زیر برای مقایسه صنعت و تعریف فرضیات استفاده شده‌اند. برآوردهای منابع انسانی، مقیاس مدل و هزینه هر فاز، سناریوی طراحی AIS هستند، نه پیشنهاد رسمی فروشنده یا نقل مستقیم از منابع.</p></div><ul className={s.sources}>{sources.map(([name,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{name} <span aria-hidden="true">↗</span></a></li>)}</ul><p className={s.small}>هزینه گزارش‌شده آموزش رسمی DeepSeek-V3 حدود ۵٫۵۷۶ میلیون دلار با ۲٫۷۸۸ میلیون GPU-hour از نوع H800 بوده و هزینه تحقیقات قبلی را پوشش نمی‌دهد؛ بنابراین معادل کل هزینه راه‌اندازی یک آزمایشگاه AI نیست.</p></div></section>
-    <footer className={s.footer}><div className={s.wrap}><Link href="/" className={s.footerBrand}>AIS<span>Artificial Intelligence for Society</span></Link><p>مأموریت‌محور · برنامه پیشنهادی عمومی · نسخه ۱.۰</p><Link href="/docs">مستندات AIS</Link></div></footer>
+    <footer className={s.footer}><div className={s.wrap}><Link href="/" className={s.footerBrand}>AIS<span>Artificial Intelligence for Society</span></Link><p>مأموریت‌محور · برنامه پیشنهادی عمومی · نسخه ۱.۰</p><Link href="/research">برنامه‌های پژوهشی</Link><Link href="/docs">مستندات AIS</Link></div></footer>
   </main>;
 }

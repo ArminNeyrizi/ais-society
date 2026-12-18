@@ -49,7 +49,7 @@ export default function PhysicalAIPage() {
   return <main className={s.root} dir="rtl" lang="fa">
     <header className={s.header}><div className={s.headerInner}>
       <Link className={s.brand} href="/" aria-label="صفحه اصلی AIS"><img src="/logo.svg" width={32} height={32} alt=""/><span>AIS</span></Link>
-      <nav className={s.nav} aria-label="ناوبری برنامه پژوهشی"><a href="#research">پژوهش</a><a href="#roadmap">نقشه راه</a><a href="#projects">پروژه‌ها</a><a href="#lab">آزمایشگاه</a><Link href="/docs">مستندات</Link></nav>
+      <nav className={s.nav} aria-label="ناوبری برنامه پژوهشی"><Link href="/research">برنامه‌های پژوهشی</Link><a href="#research">پژوهش</a><a href="#roadmap">نقشه راه</a><a href="#projects">پروژه‌ها</a><a href="#lab">آزمایشگاه</a><Link href="/docs">مستندات</Link></nav>
       <a className={s.navCTA} href="#participate">مشارکت</a>
     </div></header>
     <section className={s.hero}><div className={s.wrap}>
@@ -98,6 +98,6 @@ export default function PhysicalAIPage() {
     </div></section>
 
     <section className={s.section} id="participate"><div className={s.wrap}><div className={s.sectionHead}><h2>در ساخت آینده Physical AI مشارکت کنید.</h2><p>پژوهشگران، مهندسان رباتیک، دانشگاه‌ها و صنایع می‌توانند با تخصص، داده مجاز، تجهیزات و تعریف مسئله پژوهشی به شکل‌گیری برنامه کمک کنند.</p></div><div className={s.actions}><a className={s.primary} href="https://github.com/ArminNeyrizi/ais-society">مخزن عمومی AIS</a><Link className={p.lightButton} href="/docs/strategy">استراتژی AIS</Link></div><p className={s.small}>این برنامه در مرحله بنیان‌گذاری است. اولویت کلان رباتیک در AIS همچنان P2 و سرمایه‌گذاری مشروط است؛ زمان‌بندی و اهداف درون این برنامه به تأمین منابع و اعتبارسنجی وابسته‌اند.</p></div></section>
-    <footer className={s.footer}><div className={s.wrap}><Link href="/" className={s.footerBrand}>AIS<span>Artificial Intelligence for Society</span></Link><p>Physical AI · برنامه پیشنهادی پژوهشی</p><Link href="/agi">نقشه راه AGI</Link><Link href="/docs">مستندات</Link></div></footer>
+    <footer className={s.footer}><div className={s.wrap}><Link href="/" className={s.footerBrand}>AIS<span>Artificial Intelligence for Society</span></Link><p>Physical AI · برنامه پیشنهادی پژوهشی</p><Link href="/research">برنامه‌های پژوهشی</Link><Link href="/docs">مستندات</Link></div></footer>
   </main>;
 }
