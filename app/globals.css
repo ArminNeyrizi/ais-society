@@ -1,8 +1,12 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
+@font-face{font-family:PeydaWeb;src:url('/fonts/peyda/PeydaWeb-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:PeydaWeb;src:url('/fonts/peyda/PeydaWeb-Medium.woff2') format('woff2');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:PeydaWeb;src:url('/fonts/peyda/PeydaWeb-SemiBold.woff2') format('woff2');font-style:normal;font-weight:600;font-display:swap}
 :root { --fd-layout-width: 1440px; }
-body { font-family: Vazirmatn, Tahoma, Arial, sans-serif; }
+body { font-family: PeydaWeb, Vazirmatn, Tahoma, Arial, sans-serif; }
+:where([lang='en']) { font-family: Inter, Arial, Helvetica, sans-serif; }
 article { line-height: 1.95; }
 pre, code { direction: ltr; unicode-bidi: isolate; }
 pre { text-align: left; }

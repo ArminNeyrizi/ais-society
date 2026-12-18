@@ -9,6 +9,14 @@ with sync_playwright() as p:
         assert page.goto(BASE + '/').status == 200
         expect(page.locator('h1')).to_have_text('To ensure that artificial general intelligence benefits all people of Iran.')
         expect(page.locator('.actions a[href="/agi"]')).to_be_visible()
+        assert page.evaluate("getComputedStyle(document.body).fontFamily.startsWith('Inter')")
+        page.locator('#language').click()
+        expect(page.locator('html')).to_have_attribute('lang','fa')
+        assert page.evaluate("getComputedStyle(document.body).fontFamily.startsWith('PeydaWeb')")
+        assert page.evaluate("async () => { const faces = await document.fonts.load('400 16px PeydaWeb','فارسی'); return faces.length > 0 && faces.every(f => f.status === 'loaded'); }")
+        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2'), 'home-fa'
+        page.locator('#language').click()
+        assert page.evaluate("getComputedStyle(document.body).fontFamily.startsWith('Inter')")
         assert page.goto(BASE + '/agi').status == 200
         expect(page.locator('h1')).to_be_visible()
         expect(page.locator('details')).to_have_count(6)
@@ -20,11 +28,12 @@ with sync_playwright() as p:
         page.locator('#supporters').fill('10000')
         expect(page.get_by_test_id('projected-funding')).not_to_have_text(original)
         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2'), 'agi'
-        for slug in ('','/mission','/strategy','/ecosystem','/core','/agents','/roadmap','/growth','/safety'):
+        for slug in ('','/mission','/visual-identity','/strategy','/ecosystem','/core','/agents','/roadmap','/growth','/safety'):
             response = page.goto(BASE + '/docs' + slug)
             assert response.status == 200, slug
             expect(page.locator('html')).to_have_attribute('dir','rtl')
             expect(page.locator('h1').first).to_be_visible()
+            assert page.evaluate("getComputedStyle(document.body).fontFamily.startsWith('PeydaWeb')"), slug
             assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2'), slug
         assert not errors, errors
         page.close()
