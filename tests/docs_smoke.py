@@ -8,7 +8,7 @@ with sync_playwright() as p:
         page.on('pageerror', lambda e: errors.append(str(e)))
         assert page.goto(BASE + '/').status == 200
         expect(page.locator('h1')).to_have_text('To ensure that artificial general intelligence benefits all people of Iran.')
-        expect(page.locator('.actions a[href="/agi"]')).to_be_visible()
+        expect(page.locator('.actions a[href="/research"]')).to_be_visible()
         assert page.evaluate("getComputedStyle(document.body).fontFamily.startsWith('Inter')")
         page.locator('#language').click()
         expect(page.locator('html')).to_have_attribute('lang','fa')

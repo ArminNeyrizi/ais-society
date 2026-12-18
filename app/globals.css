@@ -28,3 +28,10 @@ pre { text-align: left; }
 
 /* Diagram labels are intentionally centered, but retain their own reading direction. */
 .ais-diagram .ais-diagram-label { text-align: center; }
+
+/* Mixed-language documentation titles stay a single semantic label but can wrap naturally. */
+.ais-docs-title-pair { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .35em; max-inline-size: 100%; vertical-align: middle; }
+.ais-docs-title-pair > bdi { min-inline-size: 0; overflow-wrap: anywhere; }
+.ais-docs-title-translation { border-inline-end: 1px solid currentColor; padding-inline-end: .4em; }
+[data-search-full] > div:has(kbd) { direction: ltr; unicode-bidi: isolate; }
+[data-search-full] kbd { font-family: ui-monospace, monospace; }

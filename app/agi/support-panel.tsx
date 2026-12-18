@@ -24,7 +24,7 @@ export function SupportPanel(){
       <div className={s.bankCard}>
         <div className={s.bankTop}><span>بلو بانک</span><span className={s.bankChip} aria-hidden="true">▰</span></div>
         <div className={s.cardNumber} dir="ltr" aria-label="شماره کارت">{CARD.match(/.{4}/g)?.join(' ')}</div>
-        <div className={s.bankTop}><strong>آرمین نیریزی</strong><span>IRR</span></div>
+        <div className={s.bankTop}><strong>آرمین نیریزی</strong><bdi dir="ltr" lang="en">IRR</bdi></div>
       </div>
       <button className={s.copy} type="button" onClick={copy} aria-live="polite">{copied?'شماره کارت کپی شد':'کپی شماره کارت'}</button>
       <p className={s.small}>پیش از هر انتقال، نام صاحب کارت را تطبیق دهید. کمپین در مرحله برنامه‌ریزی است؛ تا اعلام رسمی شرایط دریافت، ثبت رسید، گزارش وجوه و سازوکار استرداد، وجهی واریز نکنید. حمایت بلاعوض حق سهام یا سود ایجاد نمی‌کند.</p>
