@@ -59,7 +59,7 @@ export default function PhysicalAIPage() {
         <div><p className={s.eyebrow}><bdi lang="en" dir="ltr">AIS · PHYSICAL AI INITIATIVE</bdi> <span>برنامه پیشنهادی پژوهشی</span></p>
           <h1>هوش مصنوعی در <em>جهان فیزیکی</em></h1>
           <p className={s.lead}>توسعه هوشی که جهان را درک کند، تصمیم بگیرد و به‌شکل ایمن عمل کند؛ با تمرکز بر ربات‌های یادگیرنده، کاربردهای صنعتی و دسترسی جامعه به فناوری.</p>
-          <div className={s.actions}><a className={s.primary} href="#roadmap">مشاهده نقشه راه <span aria-hidden="true">↓</span></a><a className={s.secondary} href="#openrobot">پروژه AIS OpenRobot</a><a className={s.secondary} href="#project-reality" lang="en" dir="ltr">Project Reality</a></div>
+          <div className={s.actions}><a className={s.primary} href="#roadmap">مشاهده نقشه راه <span aria-hidden="true">↓</span></a><a className={s.secondary} href="#openrobot">پروژه AIS OpenRobot</a><Link className={s.secondary} href="/project-reality" lang="en" dir="ltr">Project Reality</Link></div>
         </div>
         <div className={s.heroCard}><h2 className={p.heroCardTitle}>از آزمایش تا جهان واقعی</h2><ol className={p.flow}>
           <li><span>01</span><div><BidiText as="strong">Simulation</BidiText><small>یادگیری و ارزیابی در محیط مجازی</small></div></li>
@@ -83,7 +83,7 @@ export default function PhysicalAIPage() {
     <section className={s.section} id="projects"><div className={s.wrap}>
       <div className={s.sectionHead}><h2>مسائل واقعی، ربات‌های کاربردی</h2><p>تمرکز اولیه بر مسائل قابل آزمون؛ بازاندیشی آموزش، پایش کارگاه و بازرسی صنعتی از نامزدهای پروژه هستند، نه پروژه‌های اجراشده.</p></div>
       <div className={p.flagship} id="openrobot"><div><p className={s.kicker}>پروژه شاخص پیشنهادی</p><BidiText as="h2">AIS OpenRobot</BidiText><p>یک پلتفرم رباتیک کم‌هزینه و متن‌باز برای یادگیری از نمایش انسانی، فهم دستورات زبان طبیعی و اجرای وظایف فیزیکی مشخص. هدف نخست، اثبات یک مهارت ساده در محیط کنترل‌شده است.</p></div><div className={p.flagshipSteps} lang="en" dir="ltr"><span>Human demonstration</span><span aria-hidden="true">↓</span><span>Robot learning</span><span aria-hidden="true">↓</span><span>Validated action</span></div></div>
-      <div className={s.panel+' '+p.realityPreview}><BidiText as="h3">Project Reality</BidiText><p>ربات نویسنده؛ یک آزمایش اجتماعی برای بررسی اعتبار تکالیف دست‌نویس در عصر هوش مصنوعی.</p><a href="#project-reality" className={p.lightButton}>معرفی پروژه و کمپین</a></div>
+      <div className={s.panel+' '+p.realityPreview}><BidiText as="h3">Project Reality</BidiText><p>ربات نویسنده؛ یک آزمایش اجتماعی برای بررسی اعتبار تکالیف دست‌نویس در عصر هوش مصنوعی.</p><Link href="/project-reality" className={p.lightButton}>معرفی کامل و نقشه راه</Link></div>
       <div className={p.tableWrap}><table className={p.table}><thead><tr><th>پروژه پیشنهادی</th><th>پیچیدگی</th><th>ارزش کاربردی</th></tr></thead><tbody>{projects.map(([name,complexity,value])=><tr key={name}><th scope="row">{name}</th><td>{complexity}</td><td>{value}</td></tr>)}</tbody></table></div>
     </div></section>
 
@@ -126,7 +126,7 @@ export default function PhysicalAIPage() {
         </div>
         <div className={p.realitySolution}>
           <div><BidiText as="h3">LearnOpen — Learning for everyone</BidiText><p>پس از آگاهی‌بخشی، <BidiRuns>LearnOpen</BidiRuns> به‌عنوان مسیر پیشنهادی یادگیری در عصر هوش مصنوعی معرفی خواهد شد؛ نه صرفاً جایگزین تکلیف‌نویسی.</p></div>
-          <a className={p.lightButton} href="#participate">مشارکت در پروژه</a>
+          <Link className={s.primary} href="/project-reality">صفحه اختصاصی و برآورد هزینه</Link>
         </div>
         <p className={s.small}>وضعیت: ایده و برنامه توسعه؛ ساخت ربات، اجرای آزمایش اجتماعی و رونمایی محصول هنوز تأیید نشده‌اند. نمونه‌ها با رضایت مشارکت‌کنندگان و بدون استفاده برای تقلب آموزشی ارائه خواهند شد.</p>
       </article>

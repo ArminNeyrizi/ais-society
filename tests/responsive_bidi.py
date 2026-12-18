@@ -12,7 +12,7 @@ from playwright.async_api import async_playwright
 BASE = os.environ.get('BASE_URL', 'http://127.0.0.1:3000')
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = json.loads((ROOT / 'content/docs/meta.json').read_text())['pages']
-ROUTES = ['/', '/research', '/agi', '/physical-ai', '/agentic-ai', '/ai-for-science', '/infrastructure', '/blog', '/blog/markov-chains']
+ROUTES = ['/', '/research', '/agi', '/physical-ai', '/project-reality', '/agentic-ai', '/ai-for-science', '/infrastructure', '/blog', '/blog/markov-chains']
 ROUTES += ['/docs' + ('' if slug == 'index' else '/' + slug) for slug in DOCS]
 WIDTHS = (320, 390, 768, 1440)
 CASES = [(route, language, width) for route in ROUTES
@@ -69,6 +69,10 @@ async def main():
                     if route.startswith('/docs') and width == 1440:
                         assert await page.locator('#toc-title').inner_text() == 'در این صفحه'
                         assert await page.locator('[data-search-full] > div').evaluate("(el) => getComputedStyle(el).direction === 'ltr'")
+                    if route == '/project-reality':
+                        assert await page.locator('#bom table tbody tr').count() == 11
+                        assert await page.locator('#roadmap h3').count() == 5
+                        assert await page.locator('img[src="/images/project-reality-robot.webp"]').evaluate('(el) => el.complete && el.naturalWidth > 0')
                     if route == '/agi':
                         assert await page.locator('bdi[dir=ltr]').filter(has_text='۲–۴').first.count() > 0
                     if route == '/blog/markov-chains':
