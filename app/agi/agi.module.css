@@ -302,3 +302,5 @@
  .barGroup bdi{font-size:11px}
 }
 @media(max-width:360px){.metricGrid,.scenarioCards{grid-template-columns:1fr}.root section,.phase,.equityHeader{scroll-margin-top:110px}.phaseQuick strong{font-size:13px}}
+
+.monthLabels{display:block;position:relative;height:18px}.monthLabels span{position:absolute;white-space:nowrap}.monthLabels span:first-child{left:0}.monthLabels span:nth-child(2){left:33.33%;transform:translateX(-50%)}.monthLabels span:nth-child(3){left:66.67%;transform:translateX(-50%)}.monthLabels span:last-child{right:0}
