@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { BidiText } from '@/components/bidi-text';
 import s from '../agi/agi.module.css';
 import p from './physical-ai.module.css';
 
@@ -54,15 +55,15 @@ export default function PhysicalAIPage() {
     </div></header>
     <section className={s.hero}><div className={s.wrap}>
       <div className={s.heroLayout}>
-        <div><p className={s.eyebrow}>AIS · PHYSICAL AI INITIATIVE <span>برنامه پیشنهادی پژوهشی</span></p>
+        <div><p className={s.eyebrow}><bdi lang="en" dir="ltr">AIS · PHYSICAL AI INITIATIVE</bdi> <span>برنامه پیشنهادی پژوهشی</span></p>
           <h1>هوش مصنوعی در <em>جهان فیزیکی</em></h1>
           <p className={s.lead}>توسعه هوشی که جهان را درک کند، تصمیم بگیرد و به‌شکل ایمن عمل کند؛ با تمرکز بر ربات‌های یادگیرنده، کاربردهای صنعتی و دسترسی جامعه به فناوری.</p>
           <div className={s.actions}><a className={s.primary} href="#roadmap">مشاهده نقشه راه <span aria-hidden="true">↓</span></a><a className={s.secondary} href="#openrobot">پروژه AIS OpenRobot</a></div>
         </div>
         <div className={s.heroCard}><h2 className={p.heroCardTitle}>از آزمایش تا جهان واقعی</h2><ol className={p.flow}>
-          <li><span>01</span><div><strong lang="en" dir="ltr">Simulation</strong><small>یادگیری و ارزیابی در محیط مجازی</small></div></li>
-          <li><span>02</span><div><strong lang="en" dir="ltr">Low-cost Hardware</strong><small>انتقال به نمونه فیزیکی کنترل‌شده</small></div></li>
-          <li><span>03</span><div><strong lang="en" dir="ltr">Industrial Deployment</strong><small>پایلوت واقعی پس از اعتبارسنجی ایمنی</small></div></li>
+          <li><span>01</span><div><BidiText as="strong">Simulation</BidiText><small>یادگیری و ارزیابی در محیط مجازی</small></div></li>
+          <li><span>02</span><div><BidiText as="strong">Low-cost Hardware</BidiText><small>انتقال به نمونه فیزیکی کنترل‌شده</small></div></li>
+          <li><span>03</span><div><BidiText as="strong">Industrial Deployment</BidiText><small>پایلوت واقعی پس از اعتبارسنجی ایمنی</small></div></li>
         </ol><small>سرمایه، تجهیزات و ظرفیت عملیاتی هنوز احراز نشده‌اند.</small></div>
       </div>
       <div className={s.statStrip}><div><small>افق اولیه پیشنهادی</small><strong>۱۲ ماه</strong></div><div><small>محور تحقیقاتی</small><strong>۸ حوزه</strong></div><div><small>هدف نمونه اولیه</small><strong>۳ ربات</strong></div><div><small>هدف پایلوت</small><strong>۱ پروژه صنعتی</strong></div></div>
@@ -70,7 +71,7 @@ export default function PhysicalAIPage() {
 
     <section className={s.section} id="research"><div className={s.wrap}>
       <div className={s.sectionHead}><h2>محورهای پژوهش</h2><p>اولویت‌های درون برنامه Physical AI؛ توسعه توان پژوهشی از یادگیری مهارت و مدل‌های چندوجهی تا تعامل ایمن با محیط.</p></div>
-      <div className={p.trackGrid}>{tracks.map(([en,title,desc,priority])=><div className={s.panel} key={en}><span className={p.category} lang="en" dir="ltr">{en}</span><h3>{title}</h3><p>{desc}</p><small className={p.priority}>{priority}</small></div>)}</div>
+      <div className={p.trackGrid}>{tracks.map(([en,title,desc,priority])=><div className={s.panel} key={en}><BidiText as="span" className={p.category}>{en}</BidiText><BidiText as="h3">{title}</BidiText><BidiText as="p">{desc}</BidiText><small className={p.priority}>{priority}</small></div>)}</div>
     </div></section>
 
     <section className={s.section+' '+s.transparency} id="roadmap"><div className={s.wrap}>
@@ -80,18 +81,18 @@ export default function PhysicalAIPage() {
 
     <section className={s.section} id="projects"><div className={s.wrap}>
       <div className={s.sectionHead}><h2>مسائل واقعی، ربات‌های کاربردی</h2><p>تمرکز اولیه بر مسائل قابل آزمون؛ پایش کارگاه و بازرسی صنعتی از نامزدهای پایلوت هستند، نه پروژه‌های اجراشده.</p></div>
-      <div className={p.flagship} id="openrobot"><div><p className={s.kicker}>پروژه شاخص پیشنهادی</p><h2 lang="en" dir="ltr">AIS OpenRobot</h2><p>یک پلتفرم رباتیک کم‌هزینه و متن‌باز برای یادگیری از نمایش انسانی، فهم دستورات زبان طبیعی و اجرای وظایف فیزیکی مشخص. هدف نخست، اثبات یک مهارت ساده در محیط کنترل‌شده است.</p></div><div className={p.flagshipSteps}><span>Human demonstration</span><span aria-hidden="true">↓</span><span>Robot learning</span><span aria-hidden="true">↓</span><span>Validated action</span></div></div>
+      <div className={p.flagship} id="openrobot"><div><p className={s.kicker}>پروژه شاخص پیشنهادی</p><BidiText as="h2">AIS OpenRobot</BidiText><p>یک پلتفرم رباتیک کم‌هزینه و متن‌باز برای یادگیری از نمایش انسانی، فهم دستورات زبان طبیعی و اجرای وظایف فیزیکی مشخص. هدف نخست، اثبات یک مهارت ساده در محیط کنترل‌شده است.</p></div><div className={p.flagshipSteps} lang="en" dir="ltr"><span>Human demonstration</span><span aria-hidden="true">↓</span><span>Robot learning</span><span aria-hidden="true">↓</span><span>Validated action</span></div></div>
       <div className={p.tableWrap}><table className={p.table}><thead><tr><th>پروژه پیشنهادی</th><th>پیچیدگی</th><th>ارزش کاربردی</th></tr></thead><tbody>{projects.map(([name,complexity,value])=><tr key={name}><th scope="row">{name}</th><td>{complexity}</td><td>{value}</td></tr>)}</tbody></table></div>
     </div></section>
 
     <section className={s.section} id="technology"><div className={s.wrap}>
       <div className={s.sectionHead}><h2>زیرساخت فنی</h2><p>ابزارها و مدل‌های نامزد، مشروط به ارزیابی فنی، هزینه، مجوز و دسترسی قانونی.</p></div>
-      <div className={p.stackGrid}>{stack.map(([role,tool])=><div key={role}><small>{role}</small><strong lang="en" dir="ltr">{tool}</strong></div>)}</div>
+      <div className={p.stackGrid}>{stack.map(([role,tool])=><div key={role}><small>{role}</small><BidiText as="strong">{tool}</BidiText></div>)}</div>
     </div></section>
 
     <section className={s.section+' '+s.transparency} id="lab"><div className={s.wrap}>
-      <div className={s.sectionHead}><h2>AIS Physical AI Lab</h2><p>ساختار پیشنهادی آزمایشگاه برای اتصال پژوهش، مهندسی، آموزش و صنعت.</p></div>
-      <div className={s.principles}>{lab.map(([title,desc])=><div key={title}><h3 lang="en">{title}</h3><p>{desc}</p></div>)}</div>
+      <div className={s.sectionHead}><BidiText as="h2">AIS Physical AI Lab</BidiText><p>ساختار پیشنهادی آزمایشگاه برای اتصال پژوهش، مهندسی، آموزش و صنعت.</p></div>
+      <div className={s.principles}>{lab.map(([title,desc])=><div key={title}><BidiText as="h3">{title}</BidiText><BidiText as="p">{desc}</BidiText></div>)}</div>
       <div className={s.sectionHead+' '+p.spaced}><h2>اهداف قابل‌اندازه‌گیری سال اول</h2><p>اهداف برنامه‌ریزی پیشنهادی پیش از اعتبارسنجی ظرفیت، بودجه و تیم.</p></div>
       <div className={p.goals}>{goals.map(([number,label])=><div key={label}><strong>{number}</strong><span>{label}</span></div>)}</div>
       <div className={s.notice}><b>ایمنی از نخستین آزمایش</b><p>آزمون کنترل‌شده، ارزیابی ریسک، توقف اضطراری، نظارت انسانی، حریم خصوصی داده‌ها و مجوز محل برای هر پایلوت الزامی است. بازرسی پست برق تنها با ضوابط بهره‌بردار و بدون ورود به محدوده خطر انجام می‌شود.</p></div>

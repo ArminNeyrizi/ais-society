@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import { BidiText } from '@/components/bidi-text';
 type Item = [string,string];
-function Node({item}: {item:Item}) { return <div className="ais-diagram-node"><strong>{item[0]}</strong><small>{item[1]}</small></div>; }
+function Node({item}: {item:Item}) { return <div className="ais-diagram-node"><BidiText as="strong" className="ais-diagram-label">{item[0]}</BidiText><BidiText as="small" className="ais-diagram-label">{item[1]}</BidiText></div>; }
 function Arrow(){return <div aria-hidden="true" className="ais-diagram-arrow">↓</div>}
 function Stack({items,label}: {items:Item[],label:string}) {return <div className="ais-diagram not-prose" role="group" aria-label={label}>{items.map((item,i)=><div key={item[0]} className="grid gap-2">{i>0&&<Arrow/>}<Node item={item}/></div>)}</div>}
 export function EcosystemDiagram(){const products:Item[]=[['Unipedia','دانش و آموزش'],['Tai','هوش شخصی'],['Silicon','هوش صنعتی'],['Khesht / خم','صنعت ساختمان'],['AI Marketplace','دسترسی'],['AIS Assistant','دستیار عمومی']];return <div className="ais-diagram not-prose" role="group" aria-label="معماری اکوسیستم"><Node item={['AIS','Mission First']}/><Arrow/><div className="ais-diagram-row"><Node item={['AIS Research','پژوهش، مدل‌ها و ایمنی']}/><Node item={['AIS Platform','Agent Runtime و زیرساخت مشترک']}/></div><Arrow/><div className="ais-diagram-row">{products.map(item=><Node key={item[0]} item={item}/>)}</div></div>}

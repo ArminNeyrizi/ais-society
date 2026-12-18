@@ -12,6 +12,10 @@ The original homepage and brand mark remain in index.html and logo.svg; the prep
 
 Documentation content lives in content/docs/*.mdx, with sidebar order in meta.json. Architecture diagrams are in components/diagrams.tsx. Do not copy confidential product information into this public repository.
 
+## Bidirectional text
+
+Use the shared BidiText component for independently aligned text blocks and BidiRuns for isolated Latin terms inside Persian prose. MDX uses the same content-aware direction rules. Use logical CSS properties; do not force text-align:right on language-neutral components. See /docs/visual-identity for the visual standard. Run npm run test:bidi to check direction regressions.
+
 ## Verification
 
 Run `npm run build` then `npm start`; CI also exercises the original homepage and the built docs. The production site is linked to the existing Vercel project: https://ais-society.vercel.app. Deployment settings are declared in vercel.json.
