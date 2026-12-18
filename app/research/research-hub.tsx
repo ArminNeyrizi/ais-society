@@ -25,8 +25,8 @@ const programs: Program[] = [
   {
     href: '/physical-ai',
     name: 'Physical AI',
-    en: { title: 'Intelligence in the physical world', summary: 'Researching embodied intelligence, robot learning and safe real-world applications through simulation and low-cost prototypes.', topics: ['Embodied AI', 'Robot learning', 'Industrial robotics'] },
-    fa: { title: 'هوش مصنوعی در جهان فیزیکی', summary: 'پژوهش هوش دارای بدن فیزیکی، یادگیری رباتیک و کاربردهای ایمن در جهان واقعی؛ از شبیه‌سازی تا نمونه‌های کم‌هزینه.', topics: ['Embodied AI', 'یادگیری رباتیک', 'رباتیک صنعتی'] },
+    en: { title: 'Intelligence in the physical world', summary: 'Researching embodied intelligence, robot learning and safe real-world applications through simulation and low-cost prototypes, including Project Reality, a proposed social experiment on education.', topics: ['Embodied AI', 'Robot learning', 'Industrial robotics'] },
+    fa: { title: 'هوش مصنوعی در جهان فیزیکی', summary: 'پژوهش هوش دارای بدن فیزیکی، یادگیری رباتیک و کاربردهای ایمن در جهان واقعی؛ از شبیه‌سازی تا نمونه‌های کم‌هزینه و پروژه پیشنهادی Project Reality برای بازاندیشی آموزش.', topics: ['Embodied AI', 'یادگیری رباتیک', 'رباتیک صنعتی'] },
   },
   {
     href: '/agentic-ai', name: 'Agentic AI',
