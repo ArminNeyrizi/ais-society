@@ -1,0 +1,20 @@
+// Fumadocs translation keys include their contextual notes.
+export const docsTranslations = {
+  'On this page(table of contents)': 'در این صفحه',
+  'No Headings(table of contents)': 'بدون عنوان',
+  'Search(search trigger)': 'جست‌وجو',
+  'Open Search(search trigger)(aria-label)': 'باز کردن جست‌وجو',
+  'Search(search dialog)': 'جست‌وجو',
+  'Close Search(search dialog)(aria-label)': 'بستن جست‌وجو',
+  'Search failed(search dialog)': 'جست‌وجو ناموفق بود',
+  'Search failed, showing results for {query}(search dialog)': 'جست‌وجو ناموفق بود؛ نتایج {query} نمایش داده می‌شود',
+  'Previous Page(pagination)': 'صفحه پیشین',
+  'Next Page(pagination)': 'صفحه بعدی',
+  'Light(theme switcher)(aria-label)': 'روشن',
+  'Dark(theme switcher)(aria-label)': 'تیره',
+  'System(theme switcher)(aria-label)': 'تنظیمات دستگاه',
+  'Toggle Theme(theme switcher)(aria-label)': 'تغییر تم',
+  'Edit on GitHub(edit page)': 'ویرایش در گیت‌هاب',
+  'Back to Home': 'بازگشت به صفحه اصلی',
+  'Page Not Found': 'صفحه یافت نشد',
+} satisfies Record<string, string>;

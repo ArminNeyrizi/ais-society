@@ -14,7 +14,7 @@ Documentation content lives in content/docs/*.mdx, with sidebar order in meta.js
 
 ## Bidirectional text
 
-Use the shared BidiText component for independently aligned text blocks and BidiRuns for isolated Latin terms inside Persian prose. MDX uses the same content-aware direction rules. Use logical CSS properties; do not force text-align:right on language-neutral components. See /docs/visual-identity for the visual standard. Run npm run test:bidi to check direction regressions.
+Use the shared BidiText component for independently aligned text blocks and BidiRuns for isolated Latin terms inside Persian prose. MDX uses the same content-aware direction rules. Use logical CSS properties; do not force text-align:right on language-neutral components. See /docs/visual-identity for the visual standard. Run npm run test:bidi to check direction regressions; with the built site running, run python3 tests/responsive_bidi.py to verify all routes at 320, 390, 768, and 1440 pixels. Browser QA runs in CI.
 
 ## Verification
 

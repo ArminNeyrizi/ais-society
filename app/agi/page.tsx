@@ -38,7 +38,7 @@ const first=phases[0];
 const earlyCapital=phases.slice(0,3).reduce((a,p)=>a+p.total,0);
 function rangeFor(i:number){
   const before=phases.slice(0,i).reduce((n,p)=>n+p.months,0);
-  return 'ماه '+fa(before+1)+'–'+fa(before+phases[i].months);
+  return 'ماه '+fa(before+1)+' تا '+fa(before+phases[i].months);
 }
 export default function AGIPage(){
   return <main className={s.root} dir="rtl" lang="fa">
@@ -65,7 +65,7 @@ export default function AGIPage(){
             <div className={s.heroCardTop}><span>هدف اولیه تأمین مالی</span><span className={s.status}><i/> برنامه پیشنهادی</span></div>
             <div className={s.heroAmount} dir="ltr">{shortUSD(first.total)}</div>
             <p>{bnToman(first.total)} با نرخ برنامه‌ریزی</p>
-            <div className={s.heroMetrics}><div><strong>{fa(first.months)} ماه</strong><span>مدت فاز اول</span></div><div><strong>{fa(first.fte)} نفر</strong><span>نیروی تمام‌وقت</span></div><div><strong>{first.peak}</strong><span>GPU هم‌زمان در اوج</span></div></div>
+            <div className={s.heroMetrics}><div><strong>{fa(first.months)} ماه</strong><span>مدت فاز اول</span></div><div><strong>{fa(first.fte)} نفر</strong><span>نیروی تمام‌وقت</span></div><div><strong><bdi dir="ltr">{first.peak}</bdi></strong><span><bdi lang="en" dir="ltr">GPU</bdi> هم‌زمان در اوج</span></div></div>
             <div className={s.heroSteps}>{phases.map((p,i)=><a href={'#phase-'+p.id} key={p.id} aria-label={'رفتن به فاز '+fa(i+1)}><b>{p.id}</b><span>{shortUSD(p.total)}</span></a>)}</div>
             <small>سرمایه، ظرفیت سخت‌افزار و پیشرفت واقعی هنوز احراز نشده‌اند.</small>
           </div>
@@ -97,7 +97,7 @@ export default function AGIPage(){
           return <details key={p.id} className={s.phase} id={'phase-'+p.id} open={i===0}>
             <summary>
               <div className={s.phaseTitle}><span className={s.phaseNum} dir="ltr">{p.id}</span><div><BidiText as="span" className={s.phaseLabel}>{p.label}</BidiText><h3>{p.title}</h3><small>{rangeFor(i)} · {fa(p.months)} ماه</small></div></div>
-              <div className={s.phaseQuick}><div><small>سرمایه فاز</small><strong dir="ltr">{shortUSD(p.total)}</strong></div><div><small>GPU اوج</small><strong>{p.peak}</strong></div><div><small>FTE</small><strong>{fa(p.fte)} نفر</strong></div></div>
+              <div className={s.phaseQuick}><div><small>سرمایه فاز</small><strong dir="ltr">{shortUSD(p.total)}</strong></div><div><small>GPU اوج</small><strong><bdi dir="ltr">{p.peak}</bdi></strong></div><div><small><bdi dir="ltr" lang="en">FTE</bdi></small><strong>{fa(p.fte)} نفر</strong></div></div>
               <span className={s.chevron} aria-hidden="true">⌄</span>
             </summary>
             <div className={s.phaseBody}>
