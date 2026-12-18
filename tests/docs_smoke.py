@@ -8,6 +8,18 @@ with sync_playwright() as p:
         page.on('pageerror', lambda e: errors.append(str(e)))
         assert page.goto(BASE + '/').status == 200
         expect(page.locator('h1')).to_have_text('To ensure that artificial general intelligence benefits all people of Iran.')
+        expect(page.locator('.actions a[href="/agi"]')).to_be_visible()
+        assert page.goto(BASE + '/agi').status == 200
+        expect(page.locator('h1')).to_be_visible()
+        expect(page.locator('details')).to_have_count(6)
+        expect(page.locator('#phase-01')).to_have_attribute('open', '')
+        page.locator('#phase-02 summary').click()
+        expect(page.locator('#phase-02')).to_have_attribute('open', '')
+        expect(page.get_by_text('6219 8619 9674 3224', exact=True)).to_be_visible()
+        original = page.get_by_test_id('projected-funding').inner_text()
+        page.locator('#supporters').fill('10000')
+        expect(page.get_by_test_id('projected-funding')).not_to_have_text(original)
+        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2'), 'agi'
         for slug in ('','/mission','/strategy','/ecosystem','/core','/agents','/roadmap','/growth','/safety'):
             response = page.goto(BASE + '/docs' + slug)
             assert response.status == 200, slug
