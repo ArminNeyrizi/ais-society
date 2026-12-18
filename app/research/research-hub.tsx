@@ -47,7 +47,7 @@ const programs: Program[] = [
 
 const copy = {
   en: {
-    home: 'Home', research: 'Research', docs: 'Docs', language: 'فارسی',
+    home: 'Home', research: 'Research', blog: 'Blog', docs: 'Docs', language: 'فارسی',
     eyebrow: 'AIS Research', title: 'Research for a better future.',
     lead: 'Our research initiatives aim to advance intelligence that benefits all people of Iran.',
     heading: 'Research programs', detail: 'Explore the scientific direction, proposed roadmaps and ways to contribute.',
@@ -55,7 +55,7 @@ const copy = {
     strategy: 'Research strategy', footer: 'Artificial Intelligence for Society', switch: 'Switch to Persian',
   },
   fa: {
-    home: 'صفحه اصلی', research: 'پژوهش', docs: 'مستندات', language: 'English',
+    home: 'صفحه اصلی', research: 'پژوهش', blog: 'وبلاگ', docs: 'مستندات', language: 'English',
     eyebrow: 'پژوهش در AIS', title: 'پژوهش برای آینده‌ای بهتر.',
     lead: 'برنامه‌های تحقیقاتی ما با هدف توسعه هوش مصنوعی سودمند برای تمامی مردم ایران تعریف می‌شوند.',
     heading: 'برنامه‌های تحقیقاتی', detail: 'مسیر علمی، نقشه راه پیشنهادی و فرصت‌های مشارکت هر برنامه را بررسی کنید.',
@@ -79,7 +79,7 @@ export default function ResearchHub() {
     <header className={s.header}><div className={s.headerInner}>
       <Link href="/" className={s.brand} aria-label="AIS"><img src="/logo.svg" width={32} height={32} alt=""/><span>AIS</span></Link>
       <nav className={r.nav} aria-label={t.research}>
-        <Link href="/">{t.home}</Link><Link href="/research" aria-current="page">{t.research}</Link><Link href="/docs">{t.docs}</Link>
+        <Link href="/">{t.home}</Link><Link href="/research" aria-current="page">{t.research}</Link><Link href="/blog">{t.blog}</Link><Link href="/docs">{t.docs}</Link>
       </nav>
       <button className={r.language} type="button" onClick={toggleLanguage} aria-label={t.switch}>{t.language}</button>
     </div></header>
@@ -108,6 +108,6 @@ export default function ResearchHub() {
         <p className={r.status}>{t.status}</p>
       </div>
     </section>
-    <footer className={s.footer}><div className={s.wrap}><Link href="/" className={s.footerBrand}>AIS<BidiText as="span">{t.footer}</BidiText></Link><Link href="/docs/strategy">{t.strategy}</Link><Link href="/docs">{t.docs}</Link></div></footer>
+    <footer className={s.footer}><div className={s.wrap}><Link href="/" className={s.footerBrand}>AIS<BidiText as="span">{t.footer}</BidiText></Link><Link href="/docs/strategy">{t.strategy}</Link><Link href="/blog">{t.blog}</Link><Link href="/docs">{t.docs}</Link></div></footer>
   </main>;
 }
