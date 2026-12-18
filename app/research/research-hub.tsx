@@ -27,6 +27,21 @@ const programs: Program[] = [
     en: { title: 'Intelligence in the physical world', summary: 'Researching embodied intelligence, robot learning and safe real-world applications through simulation and low-cost prototypes.', topics: ['Embodied AI', 'Robot learning', 'Industrial robotics'] },
     fa: { title: 'هوش مصنوعی در جهان فیزیکی', summary: 'پژوهش هوش دارای بدن فیزیکی، یادگیری رباتیک و کاربردهای ایمن در جهان واقعی؛ از شبیه‌سازی تا نمونه‌های کم‌هزینه.', topics: ['Embodied AI', 'یادگیری رباتیک', 'رباتیک صنعتی'] },
   },
+  {
+    href: '/agentic-ai', name: 'Agentic AI',
+    en: { title: 'Reliable autonomous agents', summary: 'Building and evaluating agents that perform real tasks with controlled tools, memory and human oversight.', topics: ['Agent runtime', 'Tool use', 'Evaluation & safety'] },
+    fa: { title: 'عامل‌های هوشمند قابل اعتماد', summary: 'توسعه و ارزیابی عامل‌هایی برای انجام وظایف واقعی با ابزارهای کنترل‌شده، حافظه و نظارت انسانی.', topics: ['Agent Runtime', 'استفاده از ابزار', 'ارزیابی و ایمنی'] },
+  },
+  {
+    href: '/ai-for-science', name: 'AI for Science',
+    en: { title: 'AI for scientific discovery', summary: 'Advancing scientific modeling, literature research and reproducible experiments in energy, engineering and other sciences.', topics: ['Scientific agents', 'Simulation', 'Open science'] },
+    fa: { title: 'هوش مصنوعی در خدمت کشف علمی', summary: 'مدل‌سازی علمی، مرور ادبیات و آزمایش‌های بازتولیدپذیر با تمرکز بر انرژی، مهندسی و سایر علوم.', topics: ['عامل علمی', 'شبیه‌سازی', 'علم باز'] },
+  },
+  {
+    href: '/infrastructure', name: 'AI Infrastructure',
+    en: { title: 'Computing and hardware capacity', summary: 'Building accessible research compute, efficient AI systems and domestic engineering skills for sustainable civilian scientific innovation.', topics: ['Shared compute', 'Hardware engineering', 'Energy efficiency'] },
+    fa: { title: 'زیرساخت محاسباتی و سخت‌افزار', summary: 'توسعه محاسبات قابل دسترس، سامانه‌های کارآمد و توان مهندسی داخلی برای پیشرفت پایدار پژوهش و صنعت غیرنظامی.', topics: ['محاسبات مشترک', 'مهندسی سخت‌افزار', 'بهره‌وری انرژی'] },
+  },
 ];
 
 const copy = {
