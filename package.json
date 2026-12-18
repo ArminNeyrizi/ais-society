@@ -7,9 +7,10 @@
   },
   "scripts": {
     "dev": "node scripts/prepare-home.mjs && next dev",
-    "build": "npm run test:bidi && node scripts/prepare-home.mjs && next build",
+    "build": "npm run test:bidi && npm run test:finance && node scripts/prepare-home.mjs && next build",
     "start": "next start",
-    "test:bidi": "node --experimental-strip-types scripts/test-bidi.mjs"
+    "test:bidi": "node --experimental-strip-types scripts/test-bidi.mjs",
+    "test:finance": "node --experimental-strip-types scripts/test-agi-finance.mjs"
   },
   "dependencies": {
     "fumadocs-core": "16.19.8",
