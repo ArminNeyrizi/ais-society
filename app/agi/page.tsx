@@ -1,131 +1,113 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BidiText } from '@/components/bidi-text';
-import { phases, totals, fa, usd, shortUSD, bnToman, USD_TO_TOMAN, GPU_RATE } from './roadmap-data';
+import { phases, totals, fa, bn, budgetKeys, sources, stack, benchmarks, markets } from './roadmap-data';
 import { SupportPanel } from './support-panel';
+import { InvestorDashboard } from './investor-dashboard';
 import s from './agi.module.css';
 
 export const metadata: Metadata = {
-  title: 'مأموریت و نقشه راه توسعه AGI',
-  description: 'برنامه پیشنهادی فنی، سرمایه، GPU، نیروی انسانی، معیارهای علمی و شفافیت مالی ابتکار AIS برای ایران.',
+  title: 'مأموریت، نقشه راه و طرح سرمایه‌گذاری AGI',
+  description: 'برنامه سه‌ساله پژوهش AIS بر پایه فناوری باز، بودجه تومانی، محصولات تجاری و شبیه‌ساز درآمد و بازده سرمایه‌گذاری.',
 };
-
-const budgetKeys = [
-  {key:'compute', label:'GPU و پردازش',color:'#245dff'},
-  {key:'payroll', label:'نیروی انسانی',color:'#10284d'},
-  {key:'infra', label:'داده، ذخیره‌سازی و زیرساخت',color:'#7a90ba'},
-  {key:'governance', label:'ایمنی، حقوقی و عملیات',color:'#8ca6ff'},
-  {key:'reserve', label:'ذخیره ریسک',color:'#d2def5'},
-] as const;
-const funding = [
-  {name:'بنیان‌گذار و سرمایه‌گذاران فرشته',share:60},
-  {name:'حمایت سازمانی و اعتبار پردازشی',share:20},
-  {name:'حمایت داوطلبانه مردم',share:10},
-  {name:'گرنت و همکاری پژوهشی',share:10}
-];
-const sources = [
-  ['Stanford AI Index 2026','https://hai.stanford.edu/ai-index/2026-ai-index-report'],
-  ['NVIDIA H100 — مشخصات مرجع','https://www.nvidia.com/en-eu/data-center/h100/'],
-  ['Lambda — نرخ‌های عمومی اجاره GPU','https://lambda.ai/instances'],
-  ['DeepSeek-V3 Technical Report','https://arxiv.org/abs/2412.19437'],
-  ['Chinchilla — پژوهش مقیاس محاسباتی','https://arxiv.org/abs/2203.15556'],
-  ['Ai2 — پژوهش باز OLMo','https://allenai.org/olmo2'],
-  ['فرابورس — مرجع استعلام تأمین مالی جمعی','https://www.ifb.ir/'],
-  ['BIS — الزامات کنترل صادرات ایران','https://media.bis.gov/licensing/country-guidance/iran-export-controls'],
-  ['نرخ مرجع ارز (قابل تغییر)','https://alanchand.com/currencies-price/usd']
-];
 const first=phases[0];
-const earlyCapital=phases.slice(0,3).reduce((a,p)=>a+p.total,0);
 function rangeFor(i:number){
   const before=phases.slice(0,i).reduce((n,p)=>n+p.months,0);
   return 'ماه '+fa(before+1)+' تا '+fa(before+phases[i].months);
 }
 export default function AGIPage(){
   return <main className={s.root} dir="rtl" lang="fa">
-    <header className={s.header}>
-      <div className={s.headerInner}>
-        <Link className={s.brand} href="/" aria-label="صفحه اصلی AIS"><img src="/logo.svg" width={32} height={32} alt=""/><span>AIS</span></Link>
-        <nav className={s.nav} aria-label="ناوبری نقشه راه">
-          <Link href="/research">برنامه‌های پژوهشی</Link><a href="#mission">مأموریت</a><a href="#roadmap">نقشه راه</a><a href="#budget">بودجه</a><a href="#transparency">شفافیت</a><Link href="/docs">مستندات</Link>
-        </nav>
-        <a className={s.navCTA} href="#support">مشارکت</a>
+    <header className={s.header}><div className={s.headerInner}>
+      <Link className={s.brand} href="/" aria-label="صفحه اصلی AIS"><img src="/logo.svg" width={32} height={32} alt=""/><span>AIS</span></Link>
+      <nav className={s.nav} aria-label="ناوبری نقشه راه">
+        <a href="#mission">مأموریت</a><a href="#roadmap">نقشه راه</a><a href="#budget">بودجه</a><a href="#business">درآمدزایی</a><a href="#investors">شبیه‌ساز سرمایه</a><a href="#transparency">شفافیت</a><Link href="/docs">مستندات</Link>
+      </nav><a className={s.navCTA} href="#support">مشارکت</a>
+    </div></header>
+    <section className={s.hero} id="mission"><div className={s.wrap}>
+      <div className={s.heroLayout}>
+        <div className={s.heroCopy}>
+          <p className={s.eyebrow}><bdi lang="en" dir="ltr">AIS · AGI INITIATIVE</bdi><span>نسخه ۲.۰ · ۲۷ آذر ۱۴۰۵</span></p>
+          <h1>هوش عمومی را <em>با علم</em> می‌سازیم.</h1>
+          <p className={s.lead}>مأموریت AIS، ساخت توان مستقل پژوهش هوش مصنوعی عمومی در ایران با استعدادهای علمی، فناوری متن‌باز و سرمایه‌گذاری مرحله‌ای است. برای ایجاد ارزش اقتصادی منتظر دستیابی به AGI نمی‌مانیم.</p>
+          <BidiText as="p" className={s.englishMission}>To ensure that artificial general intelligence benefits all people of Iran.</BidiText>
+          <div className={s.actions}><a href="#roadmap" className={s.primary}>مشاهده نقشه راه</a><a href="#investors" className={s.secondary}>محاسبه بازده سرمایه</a></div>
+        </div>
+        <div className={s.heroCard}>
+          <div className={s.heroCardTop}><span>هدف سرمایه اولیه ۹۰روزه</span><span className={s.status}><i/> برنامه پیشنهادی</span></div>
+          <div className={s.heroAmount}>{fa(first.total,1)} <span className={s.heroUnit}>میلیارد تومان</span></div>
+          <p>با حمایت سخت‌افزاری دانشگاه یا حامیان: ۱٫۶ میلیارد تومان</p>
+          <div className={s.heroMetrics}><div><strong>۳ ماه</strong><span>فاز نخست</span></div><div><strong>۴ نفر</strong><span>تیم پژوهش</span></div><div><strong>۲ کارت</strong><span>GPU محلی</span></div></div>
+          <div className={s.heroSteps}>{phases.map((p,i)=><a href={'#phase-'+p.id} key={p.id} aria-label={'رفتن به فاز '+fa(i+1)}><b>فاز {fa(i+1)}</b><span>{bn(p.total,1)}</span></a>)}</div>
+          <small>بودجه هدف است؛ نه سرمایه جذب‌شده، پیشنهاد سهام یا تضمین AGI.</small>
+        </div>
       </div>
-    </header>
-    <section className={s.hero} id="mission">
-      <div className={s.wrap}>
-        <div className={s.heroLayout}>
-          <div className={s.heroCopy}>
-            <p className={s.eyebrow}><bdi lang="en" dir="ltr">AIS · AGI INITIATIVE</bdi> <span>نسخه برنامه‌ریزی ۱.۰</span></p>
-            <h1>آینده هوش مصنوعی را <em>با هم</em> می‌سازیم.</h1>
-            <p className={s.lead}>مأموریت ما این است که ایران در پیشرفت علمی هوش مصنوعی از جهان عقب نماند و در مسیر توسعه هوش مصنوعی عمومی ایمن و سودمند، مشارکت مستقل و مؤثر داشته باشد.</p>
-            <BidiText as="p" className={s.englishMission}>To ensure that artificial general intelligence benefits all people of Iran.</BidiText>
-            <div className={s.actions}><a href="#roadmap" className={s.primary}>مشاهده نقشه راه <span aria-hidden="true">↓</span></a><a href="#support" className={s.secondary}>چگونه کمک کنیم؟</a></div>
+      <div className={s.statStrip}>
+        <div><small>افق پژوهش</small><strong>{fa(totals.months)} ماه</strong></div>
+        <div><small>بودجه سال اول پژوهش</small><strong>۱۰ میلیارد تومان</strong></div>
+        <div><small>بودجه پژوهش سه‌ساله</small><strong>{bn(totals.capital,0)}</strong></div>
+        <div><small>سرمایه بیرونی پیشنهادی مشروط به فروش</small><strong>۱۲–۱۵ میلیارد تومان</strong></div>
+      </div>
+    </div></section>
+    <section className={s.section}><div className={s.wrap}>
+      <div className={s.sectionHead}><p className={s.kicker}>استراتژی علمی</p><h2>از دستاوردهای باز شروع می‌کنیم، نه از صفر.</h2><p>تمرکز بر کشف روش‌های کارآمدتر برای تعمیم، استدلال، یادگیری مستمر و حافظه؛ نه صرفاً بزرگ‌تر کردن مدل یا ساخت چت‌بات فارسی.</p></div>
+      <div className={s.principles}>
+        <div><h3>سرمایه انسانی</h3><p>جذب رقابتی نخبگان شریف، تهران و سایر دانشگاه‌ها؛ همکاری علمی با محققان ایرانی و بین‌المللی. هیچ مشارکت دانشگاهی هنوز مفروض نیست.</p></div>
+        <div><h3>فناوری باز و کم‌هزینه</h3><p>مدل‌های وزن‌باز، داده و ابزارهای دارای مجوز، مدل‌های کوچک و آزمایش کنترل‌شده پیش از خرید GPU بیشتر.</p></div>
+        <div><h3>تحقیق مسئولانه</h3><p>ارزیابی مستقل، مستندسازی داده و هزینه، محدودیت دسترسی، توقف ایمن و انتشار مسئولانه.</p></div>
+      </div>
+    </div></section>
+    <section className={s.section} id="roadmap"><div className={s.wrap}>
+      <div className={s.sectionHead}><p className={s.kicker}><bdi dir="ltr" lang="en">Technical Roadmap · 36 months</bdi></p><h2>چهار فاز، چهار تصمیم سرمایه‌گذاری.</h2><p>هر فاز به شواهد علمی، دسترسی قانونی به منابع، ارزیابی ایمنی و تأمین مالی فاز بعد وابسته است. برای جزئیات هر فاز روی آن کلیک کنید.</p></div>
+      <div className={s.phaseNav}>{phases.map((p,i)=><a key={p.id} href={'#phase-'+p.id}><span>فاز {fa(i+1)}</span><strong>{p.title}</strong><small>{rangeFor(i)} · {bn(p.total,1)}</small></a>)}</div>
+      <div className={s.phases}>{phases.map((p,i)=>{
+        const cumulative=phases.slice(0,i+1).reduce((n,x)=>n+x.total,0);
+        const localHours=Math.round(p.gpu*p.months*730*0.60);
+        return <details key={p.id} className={s.phase} id={'phase-'+p.id} open={i===0}>
+          <summary><div className={s.phaseTitle}><span className={s.phaseNum}>{fa(i+1)}</span><div><BidiText as="span" className={s.phaseLabel}>{p.label}</BidiText><h3>{p.title}</h3><small>{rangeFor(i)} · {fa(p.months)} ماه</small></div></div>
+          <div className={s.phaseQuick}><div><small>سرمایه فاز</small><strong>{bn(p.total,1)}</strong></div><div><small>GPU محلی هدف</small><strong>{fa(p.gpu)} کارت</strong></div><div><small>تیم تمام‌وقت</small><strong>{fa(p.fte)} نفر</strong></div></div><span className={s.chevron} aria-hidden="true">⌄</span></summary>
+          <div className={s.phaseBody}>
+            <div className={s.phaseData}><div><small>بودجه تجمعی</small><strong>{bn(cumulative)}</strong></div><div><small>هزینه متوسط ماهانه</small><strong>{bn(p.total/p.months)}</strong></div><div><small>ساعت هدف GPU محلی*</small><strong>{fa(localHours)}</strong></div><div><small>اجاره تکمیلی GPU</small><strong>{bn(p.compute)}</strong></div></div>
+            <div className={s.phaseColumns}>
+              <div><h4>دستاوردهای هدف</h4><ul className={s.deliverables}>{p.deliver.map(d=><BidiText as="li" key={d}>{d}</BidiText>)}</ul><h4>ترکیب تیم</h4><p>{p.team}</p><p className={s.small}>* تخمین با ۶۰٪ بهره‌برداری و توسعه ظرفیت از ابتدای فاز، نه ظرفیت احرازشده؛ کارت‌های محلی معادل H100 نیستند.</p></div>
+              <div><h4>ریز بودجه فاز</h4><div className={s.allocationBar} aria-hidden="true">{budgetKeys.map(b=><div key={b.key} style={{width:p[b.key]/p.total*100+'%',background:b.color}}/>)}</div>
+              <dl className={s.budgetList}>{budgetKeys.map(b=><div key={b.key}><dt><i style={{background:b.color}}/>{b.label}</dt><dd>{bn(p[b.key])}</dd></div>)}<div className={s.budgetTotal}><dt>جمع</dt><dd>{bn(p.total)}</dd></div></dl></div>
+            </div><div className={s.gate}><b>معیار تصمیم برای عبور</b><p>{p.gate}</p></div>
           </div>
-          <div className={s.heroCard}>
-            <div className={s.heroCardTop}><span>هدف اولیه تأمین مالی</span><span className={s.status}><i/> برنامه پیشنهادی</span></div>
-            <div className={s.heroAmount} dir="ltr">{shortUSD(first.total)}</div>
-            <p>{bnToman(first.total)} با نرخ برنامه‌ریزی</p>
-            <div className={s.heroMetrics}><div><strong>{fa(first.months)} ماه</strong><span>مدت فاز اول</span></div><div><strong>{fa(first.fte)} نفر</strong><span>نیروی تمام‌وقت</span></div><div><strong><bdi dir="ltr">{first.peak}</bdi></strong><span><bdi lang="en" dir="ltr">GPU</bdi> هم‌زمان در اوج</span></div></div>
-            <div className={s.heroSteps}>{phases.map((p,i)=><a href={'#phase-'+p.id} key={p.id} aria-label={'رفتن به فاز '+fa(i+1)}><b>{p.id}</b><span>{shortUSD(p.total)}</span></a>)}</div>
-            <small>سرمایه، ظرفیت سخت‌افزار و پیشرفت واقعی هنوز احراز نشده‌اند.</small>
-          </div>
-        </div>
-        <div className={s.statStrip}>
-          <div><small>مسیر سناریوی کامل</small><strong>{fa(totals.months)} ماه</strong></div>
-          <div><small>کل بودجه مشروط</small><strong dir="ltr">{shortUSD(totals.capital)}</strong></div>
-          <div><small>ساعت کل GPU معادل</small><strong dir="ltr">{fa(totals.hours)}</strong></div>
-          <div><small>فازهای پژوهشی</small><strong>{fa(phases.length)} فاز</strong></div>
-        </div>
+        </details>})}</div>
+      <div className={s.techGrid}>
+        <div className={s.panel}><h3>زیرساخت نرم‌افزاری</h3><dl className={s.techList}>{stack.map(([a,b])=><div key={a}><dt>{a}</dt><dd><bdi lang="en" dir="ltr">{b}</bdi></dd></div>)}</dl><p className={s.small}>مجوز وزن‌ها، داده و کد به تفکیک بررسی می‌شود؛ OLMo علاوه بر وزن‌ها، داده و کد آموزش را منتشر کرده است.</p></div>
+        <div className={s.panel}><h3>معیارهای موفقیت علمی</h3><dl className={s.techList}>{benchmarks.map(([a,b])=><div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl><p className={s.small}>آزمون‌ها از داده آموزش جدا، روش‌ها ثبت و نتایج مستقل ارزیابی می‌شوند. نمره یک بنچمارک اثبات AGI نیست.</p></div>
       </div>
-    </section>
-    <section className={s.section} aria-labelledby="why-title">
-      <div className={s.wrap}>
-        <div className={s.sectionHead}><p className={s.kicker}>مأموریت علمی</p><h2 id="why-title">مسابقه‌ای که باید با علم و اعتماد در آن مشارکت کنیم.</h2><p>هدف ما تقلید از یک مدل یا وعده دستیابی به AGI نیست. برای ساخت توان پژوهشی پایدار، ابتدا داده، ارزیابی، استعداد و شواهد علمی را توسعه می‌دهیم؛ سپس تنها با عبور از معیارهای ایمنی، فنی و اقتصادی مقیاس را افزایش می‌دهیم.</p></div>
-        <div className={s.principles}>
-          <div><h3>ظرفیت علمی</h3><p>مدل‌سازی، زبان فارسی، ریاضیات، علوم و مهندسی؛ تربیت و جذب پژوهشگر.</p></div>
-          <div><h3>بهره‌وری محاسباتی</h3><p>رقابت بر مبنای کیفیت به‌ازای هزینه؛ نه تعداد GPU به‌تنهایی.</p></div>
-          <div><h3>ایمنی و منافع عمومی</h3><p>ارزیابی مستقل، مدیریت ریسک، داده مجاز، انتشار مسئولانه و دسترسی عادلانه.</p></div>
-        </div>
+    </div></section>
+    <section className={s.section} id="budget"><div className={s.wrap}>
+      <div className={s.sectionHead}><p className={s.kicker}><bdi lang="en" dir="ltr">Research Budget</bdi></p><h2>هر تومان، یک هدف مشخص.</h2><p>بودجه بر مبنای هزینه‌های ایران در آذر ۱۴۰۵، با قیمت ثابت و بدون تورم محاسبه شده است. این ارقام تخمینی هستند و با پیش‌فاکتور و قرارداد به‌روز می‌شوند.</p></div>
+      <div className={s.financialGrid}>
+        <div className={s.panel}><h3>تخصیص کل بودجه پژوهشی</h3><strong className={s.bigNumber}>{bn(totals.capital,0)}</strong><div className={s.allocationBar} aria-label="ترکیب بودجه">{budgetKeys.map(b=><div key={b.key} style={{width:totals[b.key]/totals.capital*100+'%',background:b.color}}/>)}</div><dl className={s.budgetList}>{budgetKeys.map(b=><div key={b.key}><dt><i style={{background:b.color}}/>{b.label}</dt><dd>{bn(totals[b.key])} · {fa(totals[b.key]/totals.capital*100,1)}٪</dd></div>)}</dl></div>
+        <div className={s.panel}><h3>هزینه تجمعی فازها</h3><div className={s.chartRows}>{phases.map((p,i)=>{const total=phases.slice(0,i+1).reduce((a,item)=>a+item.total,0);return <div className={s.chartRow} key={p.id}><span>فاز {fa(i+1)}</span><div className={s.chartTrack}><div style={{width:total/totals.capital*100+'%'}}/></div><b>{bn(total,1)}</b></div>})}</div><p className={s.small}>اگر تجهیزات فاز نخست از طریق شریک دانشگاهی یا حامی فراهم شود، هزینه اولیه از ۲٫۵ به ۱٫۶ میلیارد تومان کاهش می‌یابد.</p></div>
       </div>
-    </section>
-    <section className={s.section} id="roadmap">
-      <div className={s.wrap}>
-        <div className={s.sectionHead}><BidiText as="p" className={s.kicker}>Roadmap · 78 months</BidiText><h2>از اولین آزمایش تا پژوهش پیشرفته.</h2><p>هر فاز مستقل و مشروط است. مبلغ هر فاز کل هزینه تخمینی همان بازه است، نه مبلغ جذب‌شده؛ برای ادامه باید معیار عبور و تأمین مالی فاز بعد بررسی شوند.</p></div>
-        <div className={s.phaseNav}>{phases.map((p,i)=><a key={p.id} href={'#phase-'+p.id}><span>{p.id}</span><strong>{p.title}</strong><small>{rangeFor(i)}</small></a>)}</div>
-        <div className={s.phases}>{phases.map((p,i)=>{
-          const cumulative=phases.slice(0,i+1).reduce((n,x)=>n+x.total,0);
-          return <details key={p.id} className={s.phase} id={'phase-'+p.id} open={i===0}>
-            <summary>
-              <div className={s.phaseTitle}><span className={s.phaseNum} dir="ltr">{p.id}</span><div><BidiText as="span" className={s.phaseLabel}>{p.label}</BidiText><h3>{p.title}</h3><small>{rangeFor(i)} · {fa(p.months)} ماه</small></div></div>
-              <div className={s.phaseQuick}><div><small>سرمایه فاز</small><strong dir="ltr">{shortUSD(p.total)}</strong></div><div><small>GPU اوج</small><strong><bdi dir="ltr">{p.peak}</bdi></strong></div><div><small><bdi dir="ltr" lang="en">FTE</bdi></small><strong>{fa(p.fte)} نفر</strong></div></div>
-              <span className={s.chevron} aria-hidden="true">⌄</span>
-            </summary>
-            <div className={s.phaseBody}>
-              <div className={s.phaseData}><div><small>معادل تومان</small><strong>{bnToman(p.total)}</strong></div><div><small>GPU-hour معادل H100</small><strong dir="ltr">{fa(p.hours)}</strong></div><div><small>بودجه تجمعی</small><strong dir="ltr">{usd(cumulative)}</strong></div><div><small>هزینه متوسط ماهانه</small><strong dir="ltr">{usd(p.total/p.months)}</strong></div></div>
-              <div className={s.phaseColumns}>
-                <div><h4>دستاوردهای هدف</h4><ul className={s.deliverables}>{p.deliver.map(d=><BidiText as="li" key={d}>{d}</BidiText>)}</ul><h4>ترکیب تیم ({fa(p.fte)} نیروی تمام‌وقت)</h4><BidiText as="p">{p.team}</BidiText><p className={s.small}>میانگین هزینه تمام‌شده هر نفر در ماه: <bdi dir="ltr"><b>{usd(p.rate)}</b></bdi></p><h4>مسیر پیشنهادی جذب سرمایه</h4><BidiText as="p">{p.funding}</BidiText></div>
-                <div><h4>ریز بودجه فاز</h4><div className={s.allocationBar} aria-hidden="true">{budgetKeys.map(b=><div key={b.key} style={{width:(p[b.key]/p.total*100)+'%',background:b.color}}/>)}</div>
-                  <dl className={s.budgetList}>{budgetKeys.map(b=><div key={b.key}><dt><i style={{background:b.color}}/>{b.label}</dt><dd dir="ltr">{usd(p[b.key])}</dd></div>)}<div className={s.budgetTotal}><dt>جمع</dt><dd dir="ltr">{usd(p.total)}</dd></div></dl><p className={s.small}>مبنای پردازش: {fa(p.hours)} ساعت × <bdi dir="ltr">{usd(GPU_RATE)}</bdi>. ظرفیت اوج، تعداد GPU هم‌زمان اجاره‌ای/اشتراکی در زمان نیاز است؛ به معنی خرید یا مالکیت GPU نیست.</p></div>
-              </div>
-              <div className={s.gate}><b>معیار تصمیم برای عبور</b><BidiText as="p">{p.gate}</BidiText></div>
-            </div>
-          </details>
-        })}</div>
-      </div>
-    </section>
-    <section className={s.section} id="budget">
-      <div className={s.wrap}>
-        <div className={s.sectionHead}><BidiText as="p" className={s.kicker}>Financial model</BidiText><h2>هر دلار چگونه تخصیص پیدا می‌کند؟</h2><p>بودجه پایه از پایین به بالا محاسبه شده است: ساعت GPU، هزینه تمام‌شده افراد، زیرساخت، حکمرانی و ذخیره ریسک. اعداد مربوط به برآورد ۲۷ آذر ۱۴۰۵ بوده و باید در زمان شروع هر فاز به‌روزرسانی شوند.</p></div>
-        <div className={s.financialGrid}>
-          <div className={s.panel}><h3>کل بودجه مشروط شش فاز</h3><strong className={s.bigNumber} dir="ltr">{shortUSD(totals.capital)}</strong><p>{bnToman(totals.capital)} · در {fa(totals.months)} ماه</p><div className={s.allocationBar}>{budgetKeys.map(b=><div key={b.key} style={{width:totals[b.key]/totals.capital*100+'%',background:b.color}}/>)}</div>
-            <dl className={s.budgetList}>{budgetKeys.map(b=><div key={b.key}><dt><i style={{background:b.color}}/>{b.label}</dt><dd dir="ltr">{shortUSD(totals[b.key])} <small>{(totals[b.key]/totals.capital*100).toFixed(1)}%</small></dd></div>)}</dl></div>
-          <div className={s.panel}><h3>فرضیات و حساسیت هزینه</h3><dl className={s.assumptions}><div><dt>نرخ ثابت سناریوی GPU معادل H100</dt><dd dir="ltr">{usd(GPU_RATE)}/h</dd></div><div><dt>نرخ تبدیل برنامه‌ریزی</dt><dd>{fa(USD_TO_TOMAN)} تومان / دلار</dd></div><div><dt>کل بودجه در نرخ ۲٫۵ دلار/GPU-hour</dt><dd dir="ltr">{shortUSD(totals.capital-totals.compute+totals.hours*2.5)}</dd></div><div><dt>کل بودجه در نرخ ۶٫۵ دلار/GPU-hour</dt><dd dir="ltr">{shortUSD(totals.capital-totals.compute+totals.hours*6.5)}</dd></div></dl>
-          <p className={s.small}>برآورد برنامه‌ریزی با اجاره ظرفیت، نه خرید دیتاسنتر. هزینه آزادسازی و مجوز قانونی، نرخ واقعی تأمین در ایران، مالیات و ریسک ارزی باید جداگانه با پیش‌فاکتور و بررسی حقوقی سنجیده شوند. مشخصات و نرخ‌های بین‌المللی صرفاً مرجع مقایسه‌اند؛ دسترسی به عرضه‌کنندگان مفروض نیست.</p></div>
-        </div>
-        <div className={s.panel+' '+s.fundPanel}><h3>ترکیب پیشنهادی تأمین فاز اول</h3><p>هدف: <bdi dir="ltr">{usd(first.total)}</bdi>، معادل {bnToman(first.total)}. این ترکیب یک طرح پیشنهادی است، نه وضعیت تأمین شده.</p><div className={s.fundingRows}>{funding.map((f)=><div key={f.name}><span>{f.name}</span><div className={s.fundingTrack}><i style={{width:f.share+'%'}}/></div><b>{fa(f.share)}٪</b><strong dir="ltr">{usd(first.total*f.share/100)}</strong></div>)}</div></div>
-        <div className={s.panel+' '+s.fundPanel}><h3>درآمدزایی و بازگشت سرمایه</h3><p>API، اشتراک، قرارداد سازمانی و لایسنس مدل می‌توانند هزینه پژوهش را پشتیبانی کنند. کمک مردمی بلاعوض سرمایه‌گذاری نیست. نمونه محاسباتی برای سرمایه سه فاز نخست (<bdi dir="ltr">{usd(earlyCapital)}</bdi>): جریان نقدی تجمعی پنج‌ساله بعد از هزینه‌های جاری، قبل از کسر سرمایه اولیه.</p><div className={s.roiGrid}>{[{name:'زیان‌ده',cash:500000},{name:'نزدیک سربه‌سر',cash:2000000},{name:'رشد بالا',cash:5000000}].map(c=><div key={c.name}><span>{c.name}</span><strong dir="ltr">{((c.cash-earlyCapital)/earlyCapital*100).toFixed(1)}%</strong><small>جریان نقدی <bdi dir="ltr">{shortUSD(c.cash)}</bdi></small></div>)}</div><p className={s.small}>این سناریوها پیش‌بینی یا تضمین سود و پیشنهاد فروش سهام نیستند؛ سرمایه‌گذار ممکن است کل سرمایه‌اش را از دست بدهد.</p></div>
-      </div>
-    </section>
+      <div className={s.panel+' '+s.fundPanel}><h3>مبنای قیمت‌های ایران</h3><div className={s.tableScroll} tabIndex={0}><table className={s.dataTable}><thead><tr><th>منبع</th><th>هزینه مرجع</th><th>فرض برنامه</th></tr></thead><tbody>
+        <tr><td>کارشناس / مدیر AI در تهران</td><td>۵۰ / ۱۱۶ میلیون تومان ماهانه</td><td>میانگین ۶۵–۹۰ میلیون در مراحل توسعه؛ ۲۰٪ هزینه جانبی فرضی</td></tr>
+        <tr><td><bdi dir="ltr">RTX 3090 24GB</bdi> استوک</td><td>۳۱۰–۳۳۵ میلیون تومان</td><td>۳۳۰ میلیون + میزبان؛ استعلام و تست سلامت</td></tr>
+        <tr><td><bdi dir="ltr">RTX 5090 32GB</bdi></td><td>۲٫۸–۳ میلیارد تومان</td><td>خرید در سناریوی پایه لحاظ نشده</td></tr>
+        <tr><td><bdi dir="ltr">A100 80GB</bdi> اجاره</td><td>۶۷۸ هزار تومان / ساعت (نمونه)</td><td>اجاره فقط برای آزمایش ضروری</td></tr>
+        <tr><td><bdi dir="ltr">H100</bdi> اجاره</td><td>۱٫۰۷ میلیون تومان / ساعت (نمونه)</td><td>موجودی و شرایط قانونی هنوز تأیید نشده</td></tr>
+      </tbody></table></div><p className={s.small}>نرخ GPU اجاره‌ای، تعرفه نمونه است و هزینه کامل سرور، ذخیره، انتقال، مالیات و ظرفیت تضمین‌شده ممکن است متفاوت باشد. منابع در انتهای صفحه.</p></div>
+    </div></section>
+    <section className={s.section+' '+s.businessSection} id="business"><div className={s.wrap}>
+      <div className={s.sectionHead}><p className={s.kicker}><bdi dir="ltr" lang="en">Commercial Strategy</bdi></p><h2>درآمد پیش از AGI.</h2><p>محصولات مستقل از موفقیت پژوهشی می‌توانند برای مشتری ارزش قابل‌سنجش بسازند و هزینه آزمایشگاه را پوشش دهند. سه مسیر نخست در پیش‌بینی پایه لحاظ شده‌اند؛ سایر مسیرها فقط پس از اثبات تقاضا.</p></div>
+      <div className={s.marketGrid}>{markets.map((m,i)=><article key={m.name} className={s.marketCard}>
+        <div className={s.marketTop}><span className={i<3?s.marketCore:s.marketOption}>{i<3?'پیش‌بینی پایه':'خارج از پیش‌بینی پایه'}</span><small>{m.stage}</small></div>
+        <h3><bdi lang="en" dir="ltr">{m.name}</bdi></h3><p className={s.marketFocus}>{m.focus}</p><div className={s.marketPrice}>{m.price}</div><p>{m.detail}</p>
+        <div className={s.marketProof}><strong>اعتبارسنجی تجاری</strong><p>{m.proof}</p></div>
+        <div className={s.marketCompetitors}><h4>نمونه‌های واقعی بازار</h4>{m.competitors.map(c=><a key={c.url} href={c.url} target={c.url.startsWith('http')?'_blank':undefined} rel={c.url.startsWith('http')?'noreferrer':undefined}><div><BidiText as="span">{c.name}</BidiText><small>{c.note}</small></div><span aria-hidden="true">↗</span></a>)}</div>
+      </article>)}</div>
+      <div className={s.gate}><b>اولویت عرضه: محصولات سازمانی + LearnOpen</b><p>در ۹۰ روز نخست: مصاحبه با ۱۵ خریدار بالقوه، انتخاب یک گردش‌کار صنعتی، ارائه ۳ پایلوت پولی هدف و آزمون تمایل به پرداخت LearnOpen. نمونه‌های بازار نشان‌دهنده مدل تجاری هستند؛ نه شریک، مشتری یا تضمین فروش AIS.</p></div>
+    </div></section>
+    <section className={s.section} id="investors"><div className={s.wrap}>
+      <div className={s.sectionHead}><p className={s.kicker}><bdi lang="en" dir="ltr">Investor dashboard</bdi></p><h2>سناریوی خودتان را محاسبه کنید.</h2><p>مدل پژوهش، فروش و سرمایه‌گذاری را در یک داشبورد تعاملی مقایسه کنید. داده‌ها هدف‌گذاری هستند، نه عملکرد واقعی.</p></div>
+      <InvestorDashboard/>
+      <div className={s.panel+' '+s.fundPanel}><h3>برنامه جذب مرحله‌ای سرمایه</h3><div className={s.tableScroll} tabIndex={0}><table className={s.dataTable}><thead><tr><th>مرحله</th><th>هدف پیشنهادی</th><th>شرط آزادسازی</th></tr></thead><tbody><tr><td><bdi dir="ltr">Pre-Seed</bdi></td><td>۲٫۵ میلیارد تومان</td><td>تیم و برنامه آزمایش ۹۰روزه</td></tr><tr><td><bdi dir="ltr">Seed</bdi></td><td>۷٫۵ میلیارد تومان</td><td>عبور از معیار فاز نخست و پایلوت پولی</td></tr><tr><td><bdi dir="ltr">Seed Extension</bdi></td><td>۵ میلیارد تومان</td><td>فروش تکرارشونده، شواهد علمی و ارزیابی ریسک</td></tr></tbody></table></div><p className={s.small}>تا ۱۵ میلیارد تومان ظرفیت پیشنهادی تأمین بیرونی در سناریوی پایه، نه تعهد قطعی؛ کسری نقدینگی، تأخیر وصول، تورم و نیاز سرمایه در گردش ممکن است سرمایه لازم را بیشتر کند. کمک بلاعوض و سرمایه‌گذاری سهامی جدا هستند.</p></div>
+    </div></section>
     <section className={s.section+' '+s.transparency} id="transparency">
       <div className={s.wrap}>
         <div className={s.sectionHead}><BidiText as="p" className={s.kicker}>Public accountability</BidiText><h2>شفافیت، شرط اعتماد است.</h2><p>دسترسی عمومی به گزارش پیشرفت و هزینه‌ها باید از روز اول برقرار شود. در حال حاضر داده حسابرسی‌شده‌ای برای اعلام میزان جذب و مصرف وجود ندارد.</p></div>
@@ -140,7 +122,8 @@ export default function AGIPage(){
         <div className={s.notice}><b>سرمایه‌گذاری و همکاری حرفه‌ای</b><p>طرح تجاری، ارزیابی ریسک، ساختار حقوقی و شرایط مالکیت باید قبل از جذب رسمی سرمایه ارائه شوند. برای مشاهده برنامه و مشارکت فنی می‌توانید <a href="https://github.com/ArminNeyrizi/ais-society" target="_blank" rel="noreferrer">مخزن عمومی AIS</a> را بررسی کنید. صندوق یا سکوی سرمایه‌گذاری در این صفحه فعال نیست.</p></div>
       </div>
     </section>
-    <section className={s.section} id="sources"><div className={s.wrap}><div className={s.sectionHead}><h2>مبنای برآورد و منابع</h2><p>منابع زیر برای مقایسه صنعت و تعریف فرضیات استفاده شده‌اند. برآوردهای منابع انسانی، مقیاس مدل و هزینه هر فاز، سناریوی طراحی AIS هستند، نه پیشنهاد رسمی فروشنده یا نقل مستقیم از منابع.</p></div><ul className={s.sources}>{sources.map(([name,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer"><BidiText as="span">{name}</BidiText> <span aria-hidden="true">↗</span></a></li>)}</ul><p className={s.small}>هزینه گزارش‌شده آموزش رسمی DeepSeek-V3 حدود ۵٫۵۷۶ میلیون دلار با ۲٫۷۸۸ میلیون GPU-hour از نوع H800 بوده و هزینه تحقیقات قبلی را پوشش نمی‌دهد؛ بنابراین معادل کل هزینه راه‌اندازی یک آزمایشگاه AI نیست.</p></div></section>
-    <footer className={s.footer}><div className={s.wrap}><Link href="/" className={s.footerBrand}>AIS<span>Artificial Intelligence for Society</span></Link><p>مأموریت‌محور · برنامه پیشنهادی عمومی · نسخه ۱.۰</p><Link href="/research">برنامه‌های پژوهشی</Link><Link href="/docs">مستندات AIS</Link></div></footer>
+
+    <section className={s.section} id="sources"><div className={s.wrap}><div className={s.sectionHead}><h2>منابع و فرضیات</h2><p>قیمت‌ها و مدل‌های درآمدی به‌عنوان مبنای مقایسه منتشر شده‌اند؛ حقوق، قیمت پیشنهادی محصولات و تأمین سخت‌افزار قبل از اجرا باید اعتبارسنجی شوند.</p></div><ul className={s.sources}>{sources.map(([name,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer"><BidiText as="span">{name}</BidiText><span aria-hidden="true">↗</span></a></li>)}</ul><p className={s.small}>هزینه گزارش‌شده آموزش رسمی DeepSeek-V3 حدود ۵٫۵۷۶ میلیون دلار بود، بدون تحقیقات قبلی. این مثال، شاهدی برای امکان بهره‌وری محاسباتی است نه تضمین ساخت AGI با بودجه مشابه.</p></div></section>
+    <footer className={s.footer}><div className={s.wrap}><Link href="/" className={s.footerBrand}>AIS<span>Artificial Intelligence for Society</span></Link><p>مأموریت‌محور · برنامه پیشنهادی عمومی · نسخه ۲.۰</p><Link href="/research">برنامه‌های پژوهشی</Link><Link href="/docs">مستندات AIS</Link></div></footer>
   </main>;
 }
