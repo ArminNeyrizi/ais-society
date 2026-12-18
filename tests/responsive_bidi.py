@@ -70,7 +70,9 @@ async def main():
                         assert await page.locator('#toc-title').inner_text() == 'در این صفحه'
                         assert await page.locator('[data-search-full] > div').evaluate("(el) => getComputedStyle(el).direction === 'ltr'")
                     if route == '/project-reality':
-                        assert await page.locator('#bom table tbody tr').count() == 11
+                        assert await page.locator('#bom table tbody tr').count() == 26
+                        assert await page.locator('#bom tbody a[href^="https://"]').count() == 26
+                        assert '۲۱٬۶۷۴٬۴۷۵' in await page.locator('#bom tfoot').inner_text()
                         assert await page.locator('#roadmap h3').count() == 5
                         assert await page.locator('img[src="/images/project-reality-robot.webp"]').evaluate('(el) => el.complete && el.naturalWidth > 0')
                     if route == '/agi':
