@@ -6,7 +6,7 @@ Mission-first bilingual homepage and Persian RTL documentation portal using Next
 
 ## Development
 
-Requires Node.js 22+. Run `npm install` and `npm run dev`. Homepage: /; public AGI initiative and funding roadmap: /agi; documentation: /docs.
+Requires Node.js 22+. Run `npm install` and `npm run dev`. Homepage: /; research programs: /research; public AGI initiative and funding roadmap: /agi; Physical AI initiative: /physical-ai; documentation: /docs. New public research programs should be registered in app/research/research-hub.tsx.
 
 The original homepage and brand mark remain in index.html and logo.svg; the preparation script copies them into public/ for Next.js. The homepage retains its language/theme behavior.
 

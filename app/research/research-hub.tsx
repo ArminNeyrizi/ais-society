@@ -1,0 +1,97 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import s from '../agi/agi.module.css';
+import r from './research.module.css';
+
+type Language = 'fa' | 'en';
+type Program = {
+  href: string;
+  name: string;
+  en: { title: string; summary: string; topics: string[] };
+  fa: { title: string; summary: string; topics: string[] };
+};
+
+// Add each published research program here so the Research directory stays complete.
+const programs: Program[] = [
+  {
+    href: '/agi',
+    name: 'AGI',
+    en: { title: 'Artificial General Intelligence', summary: 'Building independent scientific capacity for safe and beneficial general intelligence, from data and evaluation to advanced models.', topics: ['Foundation models', 'Scientific evaluation', 'AI safety'] },
+    fa: { title: 'هوش مصنوعی عمومی', summary: 'توسعه ظرفیت علمی مستقل برای پژوهش هوش مصنوعی عمومی ایمن و سودمند؛ از داده و ارزیابی تا مدل‌های پیشرفته.', topics: ['مدل‌های بنیادی', 'ارزیابی علمی', 'ایمنی هوش مصنوعی'] },
+  },
+  {
+    href: '/physical-ai',
+    name: 'Physical AI',
+    en: { title: 'Intelligence in the physical world', summary: 'Researching embodied intelligence, robot learning and safe real-world applications through simulation and low-cost prototypes.', topics: ['Embodied AI', 'Robot learning', 'Industrial robotics'] },
+    fa: { title: 'هوش مصنوعی در جهان فیزیکی', summary: 'پژوهش هوش دارای بدن فیزیکی، یادگیری رباتیک و کاربردهای ایمن در جهان واقعی؛ از شبیه‌سازی تا نمونه‌های کم‌هزینه.', topics: ['Embodied AI', 'یادگیری رباتیک', 'رباتیک صنعتی'] },
+  },
+];
+
+const copy = {
+  en: {
+    home: 'Home', research: 'Research', docs: 'Docs', language: 'فارسی',
+    eyebrow: 'AIS Research', title: 'Research for a better future.',
+    lead: 'Our research initiatives aim to advance intelligence that benefits all people of Iran.',
+    heading: 'Research programs', detail: 'Explore the scientific direction, proposed roadmaps and ways to contribute.',
+    explore: 'Explore program', status: 'These initiatives are proposed research programs at the founding stage. They do not represent established laboratories or completed research results.',
+    strategy: 'Research strategy', footer: 'Artificial Intelligence for Society', switch: 'Switch to Persian',
+  },
+  fa: {
+    home: 'صفحه اصلی', research: 'پژوهش', docs: 'مستندات', language: 'English',
+    eyebrow: 'پژوهش در AIS', title: 'پژوهش برای آینده‌ای بهتر.',
+    lead: 'برنامه‌های تحقیقاتی ما با هدف توسعه هوش مصنوعی سودمند برای تمامی مردم ایران تعریف می‌شوند.',
+    heading: 'برنامه‌های تحقیقاتی', detail: 'مسیر علمی، نقشه راه پیشنهادی و فرصت‌های مشارکت هر برنامه را بررسی کنید.',
+    explore: 'مشاهده برنامه', status: 'این ابتکارها برنامه‌های پیشنهادی پژوهشی در مرحله بنیان‌گذاری هستند و به معنای تأسیس آزمایشگاه یا تحقق نتایج پژوهشی نیستند.',
+    strategy: 'استراتژی پژوهش', footer: 'هوش مصنوعی برای جامعه', switch: 'تغییر زبان به انگلیسی',
+  },
+};
+
+export default function ResearchHub() {
+  const [language, setLanguage] = useState<Language>('fa');
+  useEffect(() => {
+    try { setLanguage(localStorage.getItem('ais-lang') === 'en' ? 'en' : 'fa'); } catch {}
+  }, []);
+  const t = copy[language];
+  function toggleLanguage() {
+    const next = language === 'fa' ? 'en' : 'fa';
+    setLanguage(next);
+    try { localStorage.setItem('ais-lang', next); } catch {}
+  }
+  return <main className={s.root+' '+r.root} dir={language === 'fa' ? 'rtl' : 'ltr'} lang={language}>
+    <header className={s.header}><div className={s.headerInner}>
+      <Link href="/" className={s.brand} aria-label="AIS"><img src="/logo.svg" width={32} height={32} alt=""/><span>AIS</span></Link>
+      <nav className={r.nav} aria-label={t.research}>
+        <Link href="/">{t.home}</Link><Link href="/research" aria-current="page">{t.research}</Link><Link href="/docs">{t.docs}</Link>
+      </nav>
+      <button className={r.language} type="button" onClick={toggleLanguage} aria-label={t.switch}>{t.language}</button>
+    </div></header>
+    <section className={s.hero+' '+r.hero}>
+      <div className={s.wrap}>
+        <p className={s.eyebrow}>{t.eyebrow}</p>
+        <h1>{t.title}</h1>
+        <p className={s.lead}>{t.lead}</p>
+      </div>
+    </section>
+    <section className={s.section+' '+r.programSection}>
+      <div className={s.wrap}>
+        <div className={s.sectionHead}><h2>{t.heading}</h2><p>{t.detail}</p></div>
+        <div className={r.grid}>
+          {programs.map(program => {
+            const info = program[language];
+            return <Link key={program.href} href={program.href} className={r.card}>
+              <div className={r.cardHead}><span className={r.programName} dir="ltr" lang="en">{program.name}</span><span className={r.arrow} aria-hidden="true">↗</span></div>
+              <h3>{info.title}</h3>
+              <p>{info.summary}</p>
+              <ul className={r.topics}>{info.topics.map(topic => <li key={topic}>{topic}</li>)}</ul>
+              <span className={r.action}>{t.explore}<span aria-hidden="true">{language === 'fa' ? ' ←' : ' →'}</span></span>
+            </Link>;
+          })}
+        </div>
+        <p className={r.status}>{t.status}</p>
+      </div>
+    </section>
+    <footer className={s.footer}><div className={s.wrap}><Link href="/" className={s.footerBrand}>AIS<span>{t.footer}</span></Link><Link href="/docs/strategy">{t.strategy}</Link><Link href="/docs">{t.docs}</Link></div></footer>
+  </main>;
+}
