@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { BidiText } from '@/components/bidi-text';
 import s from '../agi/agi.module.css';
 import r from './research.module.css';
 
@@ -84,7 +85,7 @@ export default function ResearchHub() {
     </div></header>
     <section className={s.hero+' '+r.hero}>
       <div className={s.wrap}>
-        <p className={s.eyebrow}>{t.eyebrow}</p>
+        <p className={s.eyebrow}><bdi lang={language} dir={language === "fa" ? "rtl" : "ltr"}>{t.eyebrow}</bdi></p>
         <h1>{t.title}</h1>
         <p className={s.lead}>{t.lead}</p>
       </div>
@@ -97,9 +98,9 @@ export default function ResearchHub() {
             const info = program[language];
             return <Link key={program.href} href={program.href} className={r.card}>
               <div className={r.cardHead}><span className={r.programName} dir="ltr" lang="en">{program.name}</span><span className={r.arrow} aria-hidden="true">↗</span></div>
-              <h3>{info.title}</h3>
-              <p>{info.summary}</p>
-              <ul className={r.topics}>{info.topics.map(topic => <li key={topic}>{topic}</li>)}</ul>
+              <BidiText as="h3">{info.title}</BidiText>
+              <BidiText as="p">{info.summary}</BidiText>
+              <ul className={r.topics}>{info.topics.map(topic => <BidiText as="li" key={topic}>{topic}</BidiText>)}</ul>
               <span className={r.action}>{t.explore}<span aria-hidden="true">{language === 'fa' ? ' ←' : ' →'}</span></span>
             </Link>;
           })}
@@ -107,6 +108,6 @@ export default function ResearchHub() {
         <p className={r.status}>{t.status}</p>
       </div>
     </section>
-    <footer className={s.footer}><div className={s.wrap}><Link href="/" className={s.footerBrand}>AIS<span>{t.footer}</span></Link><Link href="/docs/strategy">{t.strategy}</Link><Link href="/docs">{t.docs}</Link></div></footer>
+    <footer className={s.footer}><div className={s.wrap}><Link href="/" className={s.footerBrand}>AIS<BidiText as="span">{t.footer}</BidiText></Link><Link href="/docs/strategy">{t.strategy}</Link><Link href="/docs">{t.docs}</Link></div></footer>
   </main>;
 }

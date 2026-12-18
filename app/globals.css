@@ -16,3 +16,15 @@ pre { text-align: left; }
 .ais-diagram-node small { display: block; font-size: .8rem; color: var(--color-fd-muted-foreground); margin-top: .2rem; }
 .ais-diagram-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: .6rem; }
 .ais-diagram-arrow { text-align: center; line-height: 1; color: var(--color-fd-muted-foreground); }
+
+/* Semantic bidirectional text. Direction belongs to text, not the surrounding grid/flex layout. */
+[data-ais-bidi="block"] { text-align: start; unicode-bidi: isolate; overflow-wrap: anywhere; min-inline-size: 0; }
+[data-ais-bidi="inline"], bdi { unicode-bidi: isolate; }
+[data-ais-bidi][lang="en"], bdi[lang="en"] { font-family: Inter, Arial, Helvetica, sans-serif; letter-spacing: normal; }
+[data-ais-bidi][lang="fa"], bdi[lang="fa"] { font-family: PeydaWeb, Vazirmatn, Tahoma, Arial, sans-serif; letter-spacing: normal; }
+blockquote[data-ais-bidi] { text-align: start; }
+pre, code, kbd, samp { direction: ltr; unicode-bidi: isolate; }
+pre { text-align: left; }
+
+/* Diagram labels are intentionally centered, but retain their own reading direction. */
+.ais-diagram .ais-diagram-label { text-align: center; }
