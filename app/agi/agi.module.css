@@ -256,3 +256,49 @@
   .root section,.phase{scroll-margin-top:154px}
 }
 @media(max-width:360px){.metricGrid,.scenarioCards{grid-template-columns:1fr}.scenarioButtons{gap:5px}.root section,.phase{scroll-margin-top:180px}}
+
+/* AGI financial QA: responsive tables, directional numbers, monthly chart and funnel. */
+.root section,.phase,.equityHeader{scroll-margin-top:100px}
+.root bdi[dir=ltr]{direction:ltr;unicode-bidi:isolate}
+.root bdi[dir=auto]{unicode-bidi:isolate}
+.marketingGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.marketingGrid .panel,.financialGrid>*{min-width:0}
+.marketingGrid .panel p a{color:var(--blue);text-decoration:underline}
+.marketingGrid dd{font-weight:400;line-height:1.9}
+.yearButtons{display:flex;gap:6px;flex-wrap:wrap}
+.yearButtons button{border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);padding:7px 12px;cursor:pointer;font:inherit;font-size:12px}
+.yearButtons .selected{background:#e2ebff;border-color:#245dff;color:#1944b8}
+.funnelInputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.funnelGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.funnelBlock{padding:14px;border:1px solid var(--line);border-radius:9px;min-width:0;background:#f8faff}
+.funnelBlock h4{font-size:15px;direction:ltr;text-align:start;margin-bottom:12px}
+.funnelRow{margin-top:12px;font-size:12px}
+.funnelRow>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.funnelRow b{font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:isolate}
+.funnelTrack{height:8px;background:#e6edf9;border-radius:4px;overflow:hidden;margin-top:5px}
+.funnelTrack i{display:block;height:100%;background:#245dff;border-radius:4px}
+.monthlyChart{position:relative;display:grid;grid-template-columns:repeat(36,minmax(0,1fr));gap:2px;height:176px;margin:20px 0 4px;background:linear-gradient(to bottom,#f8faff 50%,#fff5f5 50%);border-radius:7px}
+.monthlyChart::after{content:'';position:absolute;inset-inline:0;top:50%;border-top:1px solid #8794ab;pointer-events:none}
+.monthColumn{position:relative;height:100%;min-width:0}
+.monthAbove,.monthBelow{position:absolute;inset-inline:0;border-radius:2px;display:block}
+.monthAbove{bottom:50%;background:#245dff}
+.monthBelow{top:50%;background:#b44450}
+.monthLabels{display:grid;grid-template-columns:repeat(4,1fr);font-size:11px;color:var(--muted)}
+.monthLabels span:nth-child(2){text-align:center}.monthLabels span:nth-child(3){text-align:center}.monthLabels span:last-child{text-align:end}
+.monthDetails{margin-top:16px}.monthDetails summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
+.annualRow strong,.barGroup bdi{text-align:end;font-variant-numeric:tabular-nums}
+.metric strong{font-variant-numeric:tabular-nums}
+.root button:focus-visible,.root a:focus-visible,.root summary:focus-visible,.root input:focus-visible{outline:2px solid #245dff;outline-offset:3px}
+@media(max-width:980px){.marketingGrid,.funnelGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ .nav{max-inline-size:100%;min-width:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:14px;padding-block:8px;scrollbar-width:thin}
+ .root section,.phase,.equityHeader{scroll-margin-top:114px}
+ .marketingGrid,.funnelGrid,.funnelInputs{grid-template-columns:minmax(0,1fr)}
+ .chartTitle,.dashboardHeader{flex-wrap:wrap}
+ .hero h1{font-size:clamp(32px,9vw,39px)}
+ .metric strong{font-size:18px}.metric{padding:10px}
+ .monthlyChart{gap:1px;height:140px}
+ .phaseQuick{min-width:0}.phaseQuick strong{overflow-wrap:anywhere}
+ .barGroup bdi{font-size:11px}
+}
+@media(max-width:360px){.metricGrid,.scenarioCards{grid-template-columns:1fr}.root section,.phase,.equityHeader{scroll-margin-top:110px}.phaseQuick strong{font-size:13px}}

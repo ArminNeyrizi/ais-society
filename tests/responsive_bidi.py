@@ -76,7 +76,21 @@ async def main():
                         assert await page.locator('#roadmap h3').count() == 5
                         assert await page.locator('img[src="/images/project-reality-robot.webp"]').evaluate('(el) => el.complete && el.naturalWidth > 0')
                     if route == '/agi':
-                        assert await page.locator('bdi[dir=ltr]').filter(has_text='۲–۴').first.count() > 0
+                        assert await page.locator('#roadmap details').count() == 4
+                        assert await page.locator('#marketing h2').is_visible()
+                        assert await page.get_by_test_id('monthly-chart').locator('> div').count() == 36
+                        await page.locator('#roadmap details summary').nth(1).click()
+                        await page.locator('#roadmap details summary').nth(2).click()
+                        await page.locator('#roadmap details summary').nth(3).click()
+                        assert not (issues := await page.evaluate(CHECK)), issues
+                        bounds = await page.evaluate("""() => [...document.querySelectorAll('main section, main input[type=range], [data-testid=monthly-chart], [data-testid=funnel-grid]')]
+                          .filter(e=>e.getClientRects().length).filter(e=>{const r=e.getBoundingClientRect();return r.left < -2 || r.right > innerWidth+2;}).map(e=>e.id || e.getAttribute('data-testid') || e.className)""")
+                        assert not bounds, bounds
+                        await page.locator('#sales').fill('0')
+                        assert '۱۰۰' in await page.get_by_test_id('project-roi').inner_text()
+                        await page.get_by_test_id('reset-finance').click()
+                        assert '۹۹٫۸' in await page.get_by_test_id('total-revenue').inner_text()
+                        assert not (issues := await page.evaluate(CHECK)), issues
                     if route == '/blog/markov-chains':
                         await page.locator('#lab button').nth(1).click()
                         expected = '۱۰۰' if language == 'fa' else '100'

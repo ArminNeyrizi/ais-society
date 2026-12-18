@@ -4,6 +4,7 @@ import { BidiText } from '@/components/bidi-text';
 import { phases, totals, fa, bn, budgetKeys, sources, stack, benchmarks, markets } from './roadmap-data';
 import { SupportPanel } from './support-panel';
 import { InvestorDashboard } from './investor-dashboard';
+import { PhaseHashSync } from './phase-hash-sync';
 import s from './agi.module.css';
 
 export const metadata: Metadata = {
@@ -16,26 +17,26 @@ function rangeFor(i:number){
   return 'ماه '+fa(before+1)+' تا '+fa(before+phases[i].months);
 }
 export default function AGIPage(){
-  return <main className={s.root} dir="rtl" lang="fa">
+  return <main className={s.root} dir="rtl" lang="fa"><PhaseHashSync/>
     <header className={s.header}><div className={s.headerInner}>
       <Link className={s.brand} href="/" aria-label="صفحه اصلی AIS"><img src="/logo.svg" width={32} height={32} alt=""/><span>AIS</span></Link>
       <nav className={s.nav} aria-label="ناوبری نقشه راه">
-        <a href="#mission">مأموریت</a><a href="#roadmap">نقشه راه</a><a href="#budget">بودجه</a><a href="#business">درآمدزایی</a><a href="#investors">شبیه‌ساز سرمایه</a><a href="#transparency">شفافیت</a><Link href="/docs">مستندات</Link>
+        <a href="#mission">مأموریت</a><a href="#roadmap">نقشه راه</a><a href="#budget">بودجه</a><a href="#business">درآمدزایی</a><a href="#marketing">بازاریابی</a><a href="#investors">شبیه‌ساز سرمایه</a><a href="#transparency">شفافیت</a><Link href="/docs">مستندات</Link>
       </nav><a className={s.navCTA} href="#support">مشارکت</a>
     </div></header>
     <section className={s.hero} id="mission"><div className={s.wrap}>
       <div className={s.heroLayout}>
         <div className={s.heroCopy}>
-          <p className={s.eyebrow}><bdi lang="en" dir="ltr">AIS · AGI INITIATIVE</bdi><span>نسخه ۲.۰ · ۲۷ آذر ۱۴۰۵</span></p>
+          <p className={s.eyebrow}><bdi lang="en" dir="ltr">AIS · AGI INITIATIVE</bdi><span>نسخه ۲.۱ · ۲۸ آذر ۱۴۰۵</span></p>
           <h1>هوش عمومی را <em>با علم</em> می‌سازیم.</h1>
           <p className={s.lead}>مأموریت AIS، ساخت توان مستقل پژوهش هوش مصنوعی عمومی در ایران با استعدادهای علمی، فناوری متن‌باز و سرمایه‌گذاری مرحله‌ای است. برای ایجاد ارزش اقتصادی منتظر دستیابی به AGI نمی‌مانیم.</p>
           <BidiText as="p" className={s.englishMission}>To ensure that artificial general intelligence benefits all people of Iran.</BidiText>
           <div className={s.actions}><a href="#roadmap" className={s.primary}>مشاهده نقشه راه</a><a href="#investors" className={s.secondary}>محاسبه بازده سرمایه</a></div>
         </div>
         <div className={s.heroCard}>
-          <div className={s.heroCardTop}><span>هدف سرمایه اولیه ۹۰روزه</span><span className={s.status}><i/> برنامه پیشنهادی</span></div>
+          <div className={s.heroCardTop}><span>بودجه پژوهشی اولیه ۹۰روزه</span><span className={s.status}><i/> برنامه پیشنهادی</span></div>
           <div className={s.heroAmount}>{fa(first.total,1)} <span className={s.heroUnit}>میلیارد تومان</span></div>
-          <p>با حمایت سخت‌افزاری دانشگاه یا حامیان: ۱٫۶ میلیارد تومان</p>
+          <p>با حمایت سخت‌افزاری: ۱٫۶ میلیارد تومان؛ بازاریابی سه‌ماهه: ۳۰۰ میلیون تومان جداگانه</p>
           <div className={s.heroMetrics}><div><strong>۳ ماه</strong><span>فاز نخست</span></div><div><strong>۴ نفر</strong><span>تیم پژوهش</span></div><div><strong>۲ کارت</strong><span>GPU محلی</span></div></div>
           <div className={s.heroSteps}>{phases.map((p,i)=><a href={'#phase-'+p.id} key={p.id} aria-label={'رفتن به فاز '+fa(i+1)}><b>فاز {fa(i+1)}</b><span>{bn(p.total,1)}</span></a>)}</div>
           <small>بودجه هدف است؛ نه سرمایه جذب‌شده، پیشنهاد سهام یا تضمین AGI.</small>
@@ -45,7 +46,7 @@ export default function AGIPage(){
         <div><small>افق پژوهش</small><strong>{fa(totals.months)} ماه</strong></div>
         <div><small>بودجه سال اول پژوهش</small><strong>۱۰ میلیارد تومان</strong></div>
         <div><small>بودجه پژوهش سه‌ساله</small><strong>{bn(totals.capital,0)}</strong></div>
-        <div><small>سرمایه بیرونی پیشنهادی مشروط به فروش</small><strong>۱۲–۱۵ میلیارد تومان</strong></div>
+        <div><small>سرمایه بیرونی پیشنهادی مشروط به فروش</small><strong>۲۵ میلیارد تومان</strong></div>
       </div>
     </div></section>
     <section className={s.section}><div className={s.wrap}>
@@ -82,13 +83,13 @@ export default function AGIPage(){
     <section className={s.section} id="budget"><div className={s.wrap}>
       <div className={s.sectionHead}><p className={s.kicker}><bdi lang="en" dir="ltr">Research Budget</bdi></p><h2>هر تومان، یک هدف مشخص.</h2><p>بودجه بر مبنای هزینه‌های ایران در آذر ۱۴۰۵، با قیمت ثابت و بدون تورم محاسبه شده است. این ارقام تخمینی هستند و با پیش‌فاکتور و قرارداد به‌روز می‌شوند.</p></div>
       <div className={s.financialGrid}>
-        <div className={s.panel}><h3>تخصیص کل بودجه پژوهشی</h3><strong className={s.bigNumber}>{bn(totals.capital,0)}</strong><div className={s.allocationBar} aria-label="ترکیب بودجه">{budgetKeys.map(b=><div key={b.key} style={{width:totals[b.key]/totals.capital*100+'%',background:b.color}}/>)}</div><dl className={s.budgetList}>{budgetKeys.map(b=><div key={b.key}><dt><i style={{background:b.color}}/>{b.label}</dt><dd>{bn(totals[b.key])} · {fa(totals[b.key]/totals.capital*100,1)}٪</dd></div>)}</dl></div>
+        <div className={s.panel}><h3>تخصیص کل بودجه پژوهشی</h3><strong className={s.bigNumber}>{bn(totals.capital,0)}</strong><div className={s.allocationBar} aria-label="ترکیب بودجه">{budgetKeys.map(b=><div key={b.key} style={{width:totals[b.key]/totals.capital*100+'%',background:b.color}}/>)}</div><dl className={s.budgetList}>{budgetKeys.map(b=><div key={b.key}><dt><i style={{background:b.color}}/>{b.label}</dt><dd>{bn(totals[b.key])} · <bdi dir="ltr">{fa(totals[b.key]/totals.capital*100,1)}٪</bdi></dd></div>)}</dl></div>
         <div className={s.panel}><h3>هزینه تجمعی فازها</h3><div className={s.chartRows}>{phases.map((p,i)=>{const total=phases.slice(0,i+1).reduce((a,item)=>a+item.total,0);return <div className={s.chartRow} key={p.id}><span>فاز {fa(i+1)}</span><div className={s.chartTrack}><div style={{width:total/totals.capital*100+'%'}}/></div><b>{bn(total,1)}</b></div>})}</div><p className={s.small}>اگر تجهیزات فاز نخست از طریق شریک دانشگاهی یا حامی فراهم شود، هزینه اولیه از ۲٫۵ به ۱٫۶ میلیارد تومان کاهش می‌یابد.</p></div>
       </div>
       <div className={s.panel+' '+s.fundPanel}><h3>مبنای قیمت‌های ایران</h3><div className={s.tableScroll} tabIndex={0}><table className={s.dataTable}><thead><tr><th>منبع</th><th>هزینه مرجع</th><th>فرض برنامه</th></tr></thead><tbody>
-        <tr><td>کارشناس / مدیر AI در تهران</td><td>۵۰ / ۱۱۶ میلیون تومان ماهانه</td><td>میانگین ۶۵–۹۰ میلیون در مراحل توسعه؛ ۲۰٪ هزینه جانبی فرضی</td></tr>
-        <tr><td><bdi dir="ltr">RTX 3090 24GB</bdi> استوک</td><td>۳۱۰–۳۳۵ میلیون تومان</td><td>۳۳۰ میلیون + میزبان؛ استعلام و تست سلامت</td></tr>
-        <tr><td><bdi dir="ltr">RTX 5090 32GB</bdi></td><td>۲٫۸–۳ میلیارد تومان</td><td>خرید در سناریوی پایه لحاظ نشده</td></tr>
+        <tr><td>کارشناس / مدیر AI در تهران</td><td>۵۰ / ۱۱۶ میلیون تومان ماهانه</td><td>میانگین ۶۵ تا ۹۰ میلیون در مراحل توسعه؛ ۲۰٪ هزینه جانبی فرضی</td></tr>
+        <tr><td><bdi dir="ltr">RTX 3090 24GB</bdi> استوک</td><td>۳۱۰ تا ۳۳۵ میلیون تومان</td><td>۳۳۰ میلیون + میزبان؛ استعلام و تست سلامت</td></tr>
+        <tr><td><bdi dir="ltr">RTX 5090 32GB</bdi></td><td>۲٫۸ تا ۳ میلیارد تومان</td><td>خرید در سناریوی پایه لحاظ نشده</td></tr>
         <tr><td><bdi dir="ltr">A100 80GB</bdi> اجاره</td><td>۶۷۸ هزار تومان / ساعت (نمونه)</td><td>اجاره فقط برای آزمایش ضروری</td></tr>
         <tr><td><bdi dir="ltr">H100</bdi> اجاره</td><td>۱٫۰۷ میلیون تومان / ساعت (نمونه)</td><td>موجودی و شرایط قانونی هنوز تأیید نشده</td></tr>
       </tbody></table></div><p className={s.small}>نرخ GPU اجاره‌ای، تعرفه نمونه است و هزینه کامل سرور، ذخیره، انتقال، مالیات و ظرفیت تضمین‌شده ممکن است متفاوت باشد. منابع در انتهای صفحه.</p></div>
@@ -101,12 +102,23 @@ export default function AGIPage(){
         <div className={s.marketProof}><strong>اعتبارسنجی تجاری</strong><p>{m.proof}</p></div>
         <div className={s.marketCompetitors}><h4>نمونه‌های واقعی بازار</h4>{m.competitors.map(c=><a key={c.url} href={c.url} target={c.url.startsWith('http')?'_blank':undefined} rel={c.url.startsWith('http')?'noreferrer':undefined}><div><BidiText as="span">{c.name}</BidiText><small>{c.note}</small></div><span aria-hidden="true">↗</span></a>)}</div>
       </article>)}</div>
-      <div className={s.gate}><b>اولویت عرضه: محصولات سازمانی + LearnOpen</b><p>در ۹۰ روز نخست: مصاحبه با ۱۵ خریدار بالقوه، انتخاب یک گردش‌کار صنعتی، ارائه ۳ پایلوت پولی هدف و آزمون تمایل به پرداخت LearnOpen. نمونه‌های بازار نشان‌دهنده مدل تجاری هستند؛ نه شریک، مشتری یا تضمین فروش AIS.</p></div>
+      <div className={s.gate}><b>اولویت عرضه: محصولات سازمانی + LearnOpen</b><p>در ۹۰ روز نخست: مصاحبه با ۱۵ خریدار بالقوه، انتخاب یک گردش‌کار صنعتی، دریافت ۳ اعلام تمایل یا پیشنهاد قیمت پایلوت؛ شروع فروش پولی از ماه چهارم و آزمون تمایل به پرداخت LearnOpen. نمونه‌های بازار نشان‌دهنده مدل تجاری هستند؛ نه شریک، مشتری یا تضمین فروش AIS.</p></div>
+    </div></section>
+    <section className={s.section} id="marketing"><div className={s.wrap}>
+      <div className={s.sectionHead}><p className={s.kicker}><bdi dir="ltr" lang="en">Go-to-Market</bdi></p><h2>از مسئله واقعی تا درآمد تکرارشونده.</h2><p>فروش از یک بازار اولیه محدود شروع می‌شود. بودجه جذب پیش از اثبات تمایل به پرداخت، مقیاس نمی‌گیرد و درآمد پژوهشی یا موفقیت AGI شرط فروش نیست.</p></div>
+      <div className={s.marketingGrid}>
+        <article className={s.panel}><h3><bdi dir="ltr">AIS Enterprise</bdi></h3><dl className={s.techList}><div><dt>خریدار اولیه</dt><dd>مدیر پروژه، فناوری یا عملیات در شرکت‌های مهندسی، EPC و صنایع با اسناد حجیم.</dd></div><div><dt>پیشنهاد ارزش</dt><dd>پایلوت محدود استخراج و جست‌وجوی اسناد فنی؛ زمان صرفه‌جویی‌شده، صحت پاسخ و هزینه هر وظیفه ثبت می‌شود.</dd></div><div><dt>کانال جذب</dt><dd>فروش مستقیم بنیان‌گذاران به حساب‌های هدف، معرفی مشتری، نمایش دموی تخصصی و رویدادهای صنعتی.</dd></div><div><dt>مدل فروش</dt><dd>جلسه کشف → پایلوت پولی با معیار پذیرش → اشتراک سازمانی → تمدید و توسعه. قیمت پایه ۸۰ میلیون تومان در ماه برای قرارداد سفارشی است؛ نه چت‌بات عمومی.</dd></div></dl><p className={s.small}>قیمت پایلوت در صورت تبدیل از قرارداد کسر می‌شود؛ درآمد آن جداگانه در پیش‌بینی شمرده نشده است. <a href="https://www.microsoft.com/en-us/microsoft-365-copilot/pricing" target="_blank" rel="noreferrer">مقایسه Microsoft Copilot</a> · <a href="https://www.aivand.com/fa/blog/enterprise-chatbot-cost-guide" target="_blank" rel="noreferrer">مقایسه بازار داخلی</a></p></article>
+        <article className={s.panel}><h3><bdi dir="ltr">LearnOpen</bdi></h3><dl className={s.techList}><div><dt>مشتری اولیه</dt><dd>دانشجویان در درس‌های پایه مهندسی و داوطلبان آزمون‌های دانشگاهی.</dd></div><div><dt>پیشنهاد ارزش</dt><dd>آزمون تشخیصی رایگان، تمرین تطبیقی و معلم خصوصی AI با پاسخ قابل‌ارزیابی.</dd></div><div><dt>کانال جذب</dt><dd>محتوای آموزشی قابل جست‌وجو، انجمن‌های دانشجویی با رضایت، سفیر دانشگاهی و معرفی دوست.</dd></div><div><dt>مدل فروش</dt><dd>محتوای رایگان → ثبت‌نام → تکمیل نخستین تمرین → اشتراک ماهانه → تمدید. قیمت ۲۵۰ هزار تومان باید با آزمون پرداخت واقعی اعتبارسنجی شود.</dd></div></dl><p className={s.small}><a href="https://www.khanacademy.org/khan-labs" target="_blank" rel="noreferrer">نمونه Khanmigo</a> · فروش تبلیغات سنگین پیش از تثبیت فعال‌سازی و نگهداشت ممنوع در برنامه پایه.</p></article>
+        <article className={s.panel}><h3><bdi dir="ltr">AIS Private AI</bdi></h3><dl className={s.techList}><div><dt>مشتری اولیه</dt><dd>سازمان با حساسیت داده و نیاز به استقرار اختصاصی.</dd></div><div><dt>پیشنهاد ارزش</dt><dd>ارزیابی امکان‌سنجی، استقرار کنترل‌شده، آزمون امنیت و آموزش تیم مشتری.</dd></div><div><dt>کانال جذب</dt><dd>فروش مکمل به سرنخ‌های سازمانی و همکاری با یکپارچه‌سازها.</dd></div><div><dt>مدل فروش</dt><dd>ارزیابی → پیشنهاد فنی و مالی → قرارداد تحویل مستقل با پیش‌پرداخت و نقاط پذیرش. قرارداد تکراری با Enterprise دوباره شمرده نمی‌شود.</dd></div></dl><p className={s.small}>هدف ۷۰۰ میلیون تومان برای هر قرارداد؛ سخت‌افزار مشتری، مجوز و محدوده تحویل باید روشن باشند.</p></article>
+      </div>
+      <div className={s.panel+' '+s.fundPanel}><h3>برنامه ۹۰ روزه اعتبارسنجی فروش</h3><div className={s.tableScroll} tabIndex={0} role="region" aria-label="برنامه اجرایی بازاریابی"><table className={s.dataTable}><thead><tr><th>زمان</th><th>فعالیت</th><th>دروازه تصمیم</th></tr></thead><tbody><tr><td>هفته ۱ تا ۴</td><td>۱۵ مصاحبه خریدار، فهرست حساب‌های هدف، انتخاب یک گردش‌کار و تست قیمت با کاربران LearnOpen</td><td>وجود مسئله پرتکرار و بودجه خرید</td></tr><tr><td>هفته ۵ تا ۸</td><td>دمو روی داده مجاز، اندازه‌گیری زمان و دقت، نمونه درس و صفحه پیش‌ثبت‌نام</td><td>حداقل ۳ اعلام تمایل پایلوت یا پیشنهاد قیمت</td></tr><tr><td>هفته ۹ تا ۱۲</td><td>پیش‌فروش، تعیین شرایط پرداخت، آماده‌سازی پشتیبانی و ثبت قیف در CRM</td><td>آمادگی تحویل و تأیید کتبی معیار موفقیت</td></tr><tr><td>از ماه ۴</td><td>پایلوت پولی، آزمایش فعال‌سازی و پرداخت، تمدید و تحلیل کوهورت</td><td>افزایش بودجه تنها بعد از مشاهده تبدیل و اقتصاد واحد</td></tr></tbody></table></div></div>
+      <div className={s.financialGrid+' '+s.fundPanel}><div className={s.panel}><h3>بودجه مستقل جذب</h3><strong className={s.bigNumber}>۸٫۴ میلیارد تومان</strong><p>سال اول ۱٫۲، سال دوم ۲٫۴، سال سوم ۴٫۸ میلیارد تومان؛ جدا از ۷۰ میلیارد تومان پژوهش و هزینه متغیر تحویل.</p><div className={s.allocationBar} aria-hidden="true"><div style={{width:'45%',background:'#245dff'}}/><div style={{width:'45%',background:'#7797df'}}/><div style={{width:'10%',background:'#a5b3cd'}}/></div><div className={s.legend}><span><i style={{background:'#245dff'}}/> سازمانی <bdi dir="ltr">۴۵٪</bdi></span><span><i style={{background:'#7797df'}}/> آموزش <bdi dir="ltr">۴۵٪</bdi></span><span><i style={{background:'#a5b3cd'}}/> استقرار <bdi dir="ltr">۱۰٪</bdi></span></div></div><div className={s.panel}><h3>کنترل هفتگی رشد</h3><p>تعداد حساب هدف، جلسات، فرصت واجد شرایط، پایلوت، قرارداد، پرداخت، تمدید؛ در LearnOpen بازدید، ثبت‌نام، نخستین تمرین، مشترک پولی و ریزش کوهورت. هدف آزمایشی: نسبت <bdi dir="ltr">LTV/CAC ≥ 3</bdi> و بازیابی CAC حداکثر ۶ ماه؛ در صورت شکست شواهد، ابتدا قیمت و محصول اصلاح شود.</p><a className={s.secondary} href="#funnel">محاسبه قیف و هزینه جذب</a></div></div>
+      <div className={s.gate}><b>نکته سرمایه‌گذار: حجم فروش هنوز اثبات نشده است.</b><p>هدف سال اول به حدود ۴۳ حساب سازمانی و ۳۵ هزار بازدید هدفمند آموزشی در هر ماه فروش نیاز دارد. نرخ تبدیل و قیمت فرضی باید با داده فروش واقعی جایگزین شوند؛ پیش از آن، افزایش بودجه فقط مرحله‌ای و مشروط است.</p></div>
     </div></section>
     <section className={s.section} id="investors"><div className={s.wrap}>
       <div className={s.sectionHead}><p className={s.kicker}><bdi lang="en" dir="ltr">Investor dashboard</bdi></p><h2>سناریوی خودتان را محاسبه کنید.</h2><p>مدل پژوهش، فروش و سرمایه‌گذاری را در یک داشبورد تعاملی مقایسه کنید. داده‌ها هدف‌گذاری هستند، نه عملکرد واقعی.</p></div>
       <InvestorDashboard/>
-      <div className={s.panel+' '+s.fundPanel}><h3>برنامه جذب مرحله‌ای سرمایه</h3><div className={s.tableScroll} tabIndex={0}><table className={s.dataTable}><thead><tr><th>مرحله</th><th>هدف پیشنهادی</th><th>شرط آزادسازی</th></tr></thead><tbody><tr><td><bdi dir="ltr">Pre-Seed</bdi></td><td>۲٫۵ میلیارد تومان</td><td>تیم و برنامه آزمایش ۹۰روزه</td></tr><tr><td><bdi dir="ltr">Seed</bdi></td><td>۷٫۵ میلیارد تومان</td><td>عبور از معیار فاز نخست و پایلوت پولی</td></tr><tr><td><bdi dir="ltr">Seed Extension</bdi></td><td>۵ میلیارد تومان</td><td>فروش تکرارشونده، شواهد علمی و ارزیابی ریسک</td></tr></tbody></table></div><p className={s.small}>تا ۱۵ میلیارد تومان ظرفیت پیشنهادی تأمین بیرونی در سناریوی پایه، نه تعهد قطعی؛ کسری نقدینگی، تأخیر وصول، تورم و نیاز سرمایه در گردش ممکن است سرمایه لازم را بیشتر کند. کمک بلاعوض و سرمایه‌گذاری سهامی جدا هستند.</p></div>
+      <div className={s.panel+' '+s.fundPanel}><h3>برنامه جذب مرحله‌ای سرمایه</h3><div className={s.tableScroll} tabIndex={0}><table className={s.dataTable}><thead><tr><th>مرحله</th><th>هدف پیشنهادی</th><th>شرط آزادسازی</th></tr></thead><tbody><tr><td><bdi dir="ltr">Pre-Seed</bdi></td><td>۳ میلیارد تومان</td><td>پژوهش ۲٫۵، جذب ۰٫۳ و ذخیره ۰٫۲ میلیارد تومان</td></tr><tr><td><bdi dir="ltr">Seed</bdi></td><td>۷ میلیارد تومان</td><td>عبور از معیار فاز نخست و پایلوت پولی</td></tr><tr><td><bdi dir="ltr">Seed Extension</bdi></td><td>۱۰ میلیارد تومان</td><td>فروش تکرارشونده، شواهد علمی و ارزیابی ریسک</td></tr><tr><td>ذخیره مرحله‌ای</td><td>۵ میلیارد تومان</td><td>کنترل جریان نقد، تورم و تحقق پیش‌بینی</td></tr></tbody></table></div><p className={s.small}>۲۵ میلیارد تومان هدف تأمین مرحله‌ای در سناریوی پایه: اوج کسری ماهانه حدود ۱۹٫۶۷ و ذخیره حدود ۵٫۳۳ میلیارد تومان. این مبلغ با فروش پیش‌بینی‌شده مشروط است؛ فروش کمتر، تأخیر بیشتر یا تورم می‌تواند سرمایه را افزایش دهد. کمک بلاعوض و سرمایه‌گذاری سهامی جدا هستند.</p></div>
     </div></section>
     <section className={s.section+' '+s.transparency} id="transparency">
       <div className={s.wrap}>
@@ -124,6 +136,6 @@ export default function AGIPage(){
     </section>
 
     <section className={s.section} id="sources"><div className={s.wrap}><div className={s.sectionHead}><h2>منابع و فرضیات</h2><p>قیمت‌ها و مدل‌های درآمدی به‌عنوان مبنای مقایسه منتشر شده‌اند؛ حقوق، قیمت پیشنهادی محصولات و تأمین سخت‌افزار قبل از اجرا باید اعتبارسنجی شوند.</p></div><ul className={s.sources}>{sources.map(([name,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer"><BidiText as="span">{name}</BidiText><span aria-hidden="true">↗</span></a></li>)}</ul><p className={s.small}>هزینه گزارش‌شده آموزش رسمی DeepSeek-V3 حدود ۵٫۵۷۶ میلیون دلار بود، بدون تحقیقات قبلی. این مثال، شاهدی برای امکان بهره‌وری محاسباتی است نه تضمین ساخت AGI با بودجه مشابه.</p></div></section>
-    <footer className={s.footer}><div className={s.wrap}><Link href="/" className={s.footerBrand}>AIS<span>Artificial Intelligence for Society</span></Link><p>مأموریت‌محور · برنامه پیشنهادی عمومی · نسخه ۲.۰</p><Link href="/research">برنامه‌های پژوهشی</Link><Link href="/docs">مستندات AIS</Link></div></footer>
+    <footer className={s.footer}><div className={s.wrap}><Link href="/" className={s.footerBrand}>AIS<span>Artificial Intelligence for Society</span></Link><p>مأموریت‌محور · برنامه پیشنهادی عمومی · نسخه ۲.۱</p><Link href="/research">برنامه‌های پژوهشی</Link><Link href="/docs">مستندات AIS</Link></div></footer>
   </main>;
 }
