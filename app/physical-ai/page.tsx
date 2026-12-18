@@ -115,6 +115,10 @@ export default function PhysicalAIPage() {
             <small>نمایش مفهومی؛ این نمونه‌ها دست‌خط واقعی انسان یا ربات نیستند.</small>
           </div>
         </div>
+        <figure className={p.realityConcept}>
+          <img src="/images/project-reality-robot.webp" alt="طرح سه‌بعدی مفهومی ربات نویسنده Project Reality با مکانیزم کارتزین، ریل‌های حرکتی و قلم روی کاغذ" width={1672} height={941} loading="lazy" decoding="async" />
+          <figcaption><strong>طرح مفهومی ربات نویسنده</strong><span>تصویرسازی سه‌بعدی پیشنهادی؛ طراحی مهندسی نهایی یا نمونه ساخته‌شده نیست.</span></figcaption>
+        </figure>
         <div className={p.realitySteps}>
           <div><BidiText as="h3">Physical AI</BidiText><p>ساخت نمونه ربات کارتزین با قلم واقعی و اجرای وظایف نوشتاری کنترل‌شده.</p></div>
           <div><BidiText as="h3">Public Awareness</BidiText><p>نمایش عمومی، مقایسه نمونه‌ها و دعوت از دانشجویان و معلمان به گفت‌وگو.</p></div>
