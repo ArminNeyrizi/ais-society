@@ -59,7 +59,7 @@ export default function PhysicalAIPage() {
         <div><p className={s.eyebrow}><bdi lang="en" dir="ltr">AIS · PHYSICAL AI INITIATIVE</bdi> <span>برنامه پیشنهادی پژوهشی</span></p>
           <h1>هوش مصنوعی در <em>جهان فیزیکی</em></h1>
           <p className={s.lead}>توسعه هوشی که جهان را درک کند، تصمیم بگیرد و به‌شکل ایمن عمل کند؛ با تمرکز بر ربات‌های یادگیرنده، کاربردهای صنعتی و دسترسی جامعه به فناوری.</p>
-          <div className={s.actions}><a className={s.primary} href="#roadmap">مشاهده نقشه راه <span aria-hidden="true">↓</span></a><a className={s.secondary} href="#openrobot">پروژه AIS OpenRobot</a><Link className={s.secondary} href="/project-reality" lang="en" dir="ltr">Project Reality</Link><Link className={s.secondary} href="/ais-mobile" lang="en" dir="ltr">AIS Mobile</Link><Link className={s.secondary} href="/ais-reboot" lang="en" dir="ltr">AIS Reboot</Link></div>
+          <div className={s.actions}><a className={s.primary} href="#roadmap">مشاهده نقشه راه <span aria-hidden="true">↓</span></a><a className={s.secondary} href="#openrobot">پروژه AIS OpenRobot</a><Link className={s.secondary} href="/project-reality" lang="en" dir="ltr">Project Reality</Link></div>
         </div>
         <div className={s.heroCard}><h2 className={p.heroCardTitle}>از آزمایش تا جهان واقعی</h2><ol className={p.flow}>
           <li><span>01</span><div><BidiText as="strong">Simulation</BidiText><small>یادگیری و ارزیابی در محیط مجازی</small></div></li>
