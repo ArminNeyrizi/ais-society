@@ -61,12 +61,12 @@ export default function RebootPage(){
         <div><p className={s.eyebrow}><bdi lang="en" dir="ltr">AIS REBOOT</bdi><span>طرح پیشنهادی · ۲۸ آذر ۱۴۰۵</span></p>
           <h1>هوشمندانه بازسازی کنیم؛<br/> <em>دسترسی را عمومی کنیم.</em></h1>
           <p className={s.lead}>گوشی‌های بلااستفاده را به دستگاه‌های ایمن، قابل تعمیر و اقتصادی تبدیل می‌کنیم. هدف: کاهش شکاف دیجیتال کودکان فاقد دسترسی، با فروش تجاری پایدار و فناوری AI-Native.</p>
-          <div className={s.actions}><a className={s.primary} href="#finance">محاسبه بازده و سرمایه</a><a className={s.secondary} href="#supply">مشاهده زنجیره تأمین</a></div>
+          <div className={s.actions}><a className={s.primary} href="#finance">محاسبه بازده و سرمایه</a><a className={s.secondary} href="#supply">مشاهده زنجیره تأمین</a><Link className={s.secondary} href="/ais-mobile">استراتژی مادر AIS Mobile</Link></div>
         </div>
         <div className={s.heroCard}><div className={s.heroCardTop}><span>مدل مالی پایه · قیمت ثابت</span><span className={s.status}><i/>نیازمند اعتبارسنجی</span></div>
           <div className={c.heroFigure}><bdi dir="ltr">{fa(base.unitCost,2)}</bdi><span>میلیون تومان / گوشی سالم</span></div>
           <div className={c.heroMini}><div><small>سرمایه تولید + پایلوت</small><strong>{fa(base.capital/1000,2)} میلیارد</strong></div><div><small>هدف ظرفیت پایدار</small><strong>۲۰۰ گوشی / ماه</strong></div><div><small>هدف تحویل حمایتی پایدار</small><strong>۱۰ گوشی / ماه</strong></div></div>
-          <small>این اعداد تعهد فروش، سرمایه جذب‌شده یا قیمت قطعی نیستند. فروش، قیمت خرید و بازده باید در پایلوت اثبات شوند.</small>
+          <small>این اعداد مدل اولیه تاریخی هستند و با نرخ روز جدید تأیید نشده‌اند. برای مدل تجاری و برآورد جدید آذر ۱۴۰۵ به AIS Mobile مراجعه کنید.</small>
         </div>
       </div>
       <div className={s.statStrip}><div><small>بودجه هدف پایلوت</small><strong>۹۰–۱۲۰ میلیون تومان</strong></div><div><small>قیمت تمام‌شده هدف</small><strong>کمتر از ۵ میلیون</strong></div><div><small>سهم حمایتی پایه</small><strong>۵٪ تولید سالم</strong></div><div><small>تیم اولیه</small><strong>۳ نفر</strong></div></div>
