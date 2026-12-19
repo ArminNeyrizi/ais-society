@@ -7,11 +7,12 @@
   },
   "scripts": {
     "dev": "node scripts/prepare-home.mjs && next dev",
-    "build": "npm run test:bidi && npm run test:finance && npm run test:reboot && node scripts/prepare-home.mjs && next build",
+    "build": "npm run test:bidi && npm run test:finance && npm run test:reboot && npm run test:mobile && node scripts/prepare-home.mjs && next build",
     "start": "next start",
     "test:bidi": "node --experimental-strip-types scripts/test-bidi.mjs",
     "test:finance": "node --experimental-strip-types scripts/test-agi-finance.mjs",
-    "test:reboot": "node --experimental-strip-types scripts/test-reboot-finance.mjs"
+    "test:reboot": "node --experimental-strip-types scripts/test-reboot-finance.mjs",
+    "test:mobile": "node --experimental-strip-types scripts/test-mobile-finance.mjs"
   },
   "dependencies": {
     "fumadocs-core": "16.19.8",
